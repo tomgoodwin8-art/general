@@ -54,6 +54,15 @@ export const profile = {
     "https://www.wikidata.org/entity/Q140278196",
     "https://www.crunchbase.com/person/tom-goodwin-51ac",
   ],
+  /** subjectOf — third-party pages about Tom (corroborating mentions). */
+  subjectOf: [
+    {
+      name: "Best AI Consultants in London (2026): From Solo to Enterprise",
+      url: "https://www.lilachbullock.com/best-ai-consultants-in-london/",
+      author: "Lilach Bullock",
+      datePublished: "2026-11-16",
+    },
+  ],
 } as const;
 
 /** Social profiles for footer icons (single source of truth). */

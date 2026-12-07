@@ -39,6 +39,13 @@ const person = {
   email: `mailto:${profile.email}`,
   knowsAbout: profile.knowsAbout,
   sameAs: profile.sameAs,
+  subjectOf: profile.subjectOf.map((p) => ({
+    "@type": "Article",
+    headline: p.name,
+    url: p.url,
+    author: { "@type": "Person", name: p.author },
+    datePublished: p.datePublished,
+  })),
   alumniOf: { "@type": "CollegeOrUniversity", name: profile.alumniOf },
   nationality: { "@type": "Country", name: "United Kingdom" },
   worksFor: { "@id": orgId },

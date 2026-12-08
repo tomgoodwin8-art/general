@@ -1,6 +1,7 @@
 ---
 title: "The AI-First Marketing Operation"
 abstract: "Where AI and agents genuinely replace process in a marketing team, and where they don't. A practical case for building systems over buying tools, drawn from running an AI-first consultancy."
+metaDescription: "Where agents replace process in a marketing team, and where they don't. A practical case for building systems over buying tools, from an AI-first consultancy."
 order: 1
 runtime: "~22 minutes"
 format: "Keynote / breakout"

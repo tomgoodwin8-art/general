@@ -1,6 +1,7 @@
 ---
 title: "AEO: Being the Answer When Your Customer Asks an AI"
 abstract: "Search is shifting from links to answers. How service businesses get cited by ChatGPT, Perplexity and Gemini through entity strategy, schema and answer-first content."
+metaDescription: "Search is moving from links to answers. How service businesses get cited by ChatGPT, Perplexity and Gemini through entity strategy and schema."
 order: 3
 runtime: "~23 minutes"
 format: "Keynote / breakout"

@@ -4,6 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import FAQ from "../../components/FAQ.astro";
 import CTASection from "../../components/CTASection.astro";
+import BlogCard from "../../components/BlogCard.astro";
 import { SITE_URL, ENTITY, profile } from "../../data/profile";
 
 export async function getStaticPaths() {
@@ -12,6 +13,25 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+
+// Service each post leads to (from its funnelsTo field).
+const SERVICES: Record<string, string> = {
+  "/work-with-me/ai-marketing-operations": "AI Marketing Operations",
+  "/work-with-me/ai-search-aeo": "AI Search & AEO",
+  "/work-with-me/fractional-performance-leadership": "Fractional Performance Leadership",
+  "/work-with-me/paid-media-strategy": "Paid Media Strategy",
+  "/work-with-me/paid-media-strategy/google-ads-audit": "Google Ads Audit",
+  "/work-with-me/paid-media-strategy/measurement-audit": "Measurement Audit",
+  "/work-with-me/paid-media-strategy/private-healthcare": "Paid Media for Private Healthcare",
+  "/agency-pitch-doctor": "Agency Pitch Doctor",
+};
+const serviceHref = post.data.funnelsTo;
+const serviceName = serviceHref ? SERVICES[serviceHref] : undefined;
+
+const allPosts = await getCollection("posts", ({ data }) => !data.draft);
+const related = post.data.related
+  .map((id) => allPosts.find((p) => p.id === id))
+  .filter((p): p is (typeof allPosts)[number] => Boolean(p));
 const { Content } = await render(post);
 const path = `/blog/${post.id}`;
 const dateStr = post.data.pubDate.toLocaleDateString("en-GB", {
@@ -28,13 +48,15 @@ const articleNode = {
   publisher: { "@id": `${SITE_URL}/#gameplan` },
   mainEntityOfPage: new URL(path, SITE_URL).href,
   about: post.data.targetQuery,
+  image: `${SITE_URL}/images/og/blog/${post.id}.png`,
 };
 ---
 <BaseLayout
   title={post.data.title}
-  description={post.data.description}
+  description={post.data.metaDescription ?? post.data.description}
   {path}
   type="article"
+  ogImage={`/images/og/blog/${post.id}.png`}
   schemaNodes={[articleNode]}
 >
   <Breadcrumb items={[
@@ -52,7 +74,26 @@ const articleNode = {
     <div class="prose-tg">
       <Content />
     </div>
+    {serviceName && (
+      <aside class="max-w-3xl mt-12 bg-grey-100 p-6">
+        <span class="eyebrow">How I can help</span>
+        <p class="mt-2">
+          This is the problem my <a href={serviceHref} class="underline text-powder-deep">{serviceName}</a> work solves.
+        </p>
+      </aside>
+    )}
   </article>
+
+  {related.length > 0 && (
+    <section class="container-tg pb-10">
+      <h2 class="mb-2">Further reading</h2>
+      <div class="max-w-3xl">
+        {related.map((p) => (
+          <BlogCard title={p.data.title} description={p.data.description} pubDate={p.data.pubDate} href={`/blog/${p.id}`} />
+        ))}
+      </div>
+    </section>
+  )}
 
   {post.data.faqs.length > 0 && <FAQ items={post.data.faqs} heading="Questions" />}
 

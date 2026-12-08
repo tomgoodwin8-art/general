@@ -7,9 +7,13 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    /** Search-result description (120-160 chars). Falls back to description. */
+    metaDescription: z.string().optional(),
     targetQuery: z.string().optional(),
     funnelsTo: z.string().optional(),
     pubDate: z.coerce.date(),
+    /** Post ids to show as further reading. */
+    related: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     faqs: z
       .array(z.object({ q: z.string(), a: z.string() }))
@@ -24,6 +28,7 @@ const caseStudies = defineCollection({
     title: z.string(),
     client: z.string(),
     description: z.string(),
+    metaDescription: z.string().optional(),
     result: z.string(),
     sector: z.string().optional(),
     // CRO task 6: optional client quote + attribution, rendered when present.
@@ -52,6 +57,7 @@ const talks = defineCollection({
   schema: z.object({
     title: z.string(),
     abstract: z.string(),
+    metaDescription: z.string().optional(),
     order: z.number().default(0),
     runtime: z.string().optional(),
     format: z.string().optional(),

@@ -1,6 +1,7 @@
 ---
 title: "Performance Marketing After the Click"
 abstract: "Why last-click and platform ROAS mislead, what MER and incrementality actually tell you, and how to build a measurement doctrine your finance director will trust."
+metaDescription: "Why last-click and platform ROAS mislead, what MER and incrementality tell you, and how to build measurement your finance director will trust."
 order: 2
 runtime: "~23 minutes"
 format: "Keynote / breakout"

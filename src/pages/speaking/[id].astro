@@ -35,7 +35,7 @@ const talkNode = {
   mainEntityOfPage: new URL(path, SITE_URL).href,
 };
 ---
-<BaseLayout title={d.title} description={d.abstract} {path} schemaNodes={[talkNode]}>
+<BaseLayout title={d.title} description={d.metaDescription ?? d.abstract} {path} schemaNodes={[talkNode]}>
   <Breadcrumb items={[
     { label: "Home", href: "/" },
     { label: "Speaking", href: "/speaking" },

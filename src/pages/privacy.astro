@@ -1,0 +1,102 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { profile } from "../data/profile";
+
+const updated = "30 December 2026";
+const mail = `mailto:${profile.email}`;
+---
+<BaseLayout
+  title="Privacy policy"
+  description="What personal data tomgoodwin.london collects, why, who handles it, how long it is kept, and how to see it, delete it or complain."
+  path="/privacy"
+>
+  <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Privacy policy", href: "/privacy" }]} />
+  <PageHeader
+    eyebrow={`Updated ${updated}`}
+    title="Privacy policy."
+    lead="I collect what you send me, use it to reply and to work with you, and don't sell it."
+  />
+  <div class="container-tg pb-16">
+    <div class="prose-tg">
+      <h2>Who is responsible</h2>
+      <p>{profile.legalEntity}, trading as GAMEPLAN., is the controller of your personal data. It is registered in England and Wales, company number 14577835. Contact Tom Goodwin at <a href={mail}>{profile.email}</a>.</p>
+      <p>This policy covers this website, enquiries, and the forms in my LinkedIn adverts.</p>
+
+      <h2>What I collect and why</h2>
+      <table>
+        <thead><tr><th>When</th><th>What</th><th>Why, and the legal basis</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>You send a brief or an email</td>
+            <td>Name, email and message. Company, engagement type and budget band if you give them.</td>
+            <td>To reply and discuss the work. Legitimate interests, or steps before a contract where you ask for them.</td>
+          </tr>
+          <tr>
+            <td>You book a call</td>
+            <td>Name, email, the time you choose and anything you add to the booking.</td>
+            <td>To arrange and hold the call. Legitimate interests, or steps before a contract.</td>
+          </tr>
+          <tr>
+            <td>You submit a form in one of my LinkedIn adverts</td>
+            <td>The details shown on the form, such as name, work email, company, job title and media spend.</td>
+            <td>To contact you about the service in the advert. Legitimate interests.</td>
+          </tr>
+          <tr>
+            <td>You become a client</td>
+            <td>Contact, contract and billing details.</td>
+            <td>To do the work and keep accounts. Contract and legal obligation.</td>
+          </tr>
+          <tr>
+            <td>You visit the site</td>
+            <td>Technical data such as your IP address and browser, handled by the hosting provider.</td>
+            <td>To deliver the site and keep it secure. Legitimate interests.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Where I rely on legitimate interests, the interest is answering enquiries, winning work and running a secure website. You don't have to give me any data, but I can't reply without contact details.</p>
+
+      <h2>Who else handles it</h2>
+      <p>These companies process data so the site and my business can run:</p>
+      <ul>
+        <li><strong>Cloudflare</strong> hosts and protects the site.</li>
+        <li><strong>FormSubmit</strong> delivers the brief form to my inbox.</li>
+        <li><strong>Google</strong> provides the inbox that receives the brief form.</li>
+        <li><strong>Cal.com</strong> runs call bookings.</li>
+        <li><strong>LinkedIn</strong> collects the details you submit in its advert forms. LinkedIn also uses data under its own privacy policy.</li>
+      </ul>
+      <p>I may also share data with professional advisers, or where the law requires it. I don't sell it.</p>
+      <p>Some of these companies process data outside the UK, including in the United States. Where they do, UK law requires a safeguard, such as an adequacy decision or approved contract terms. Email me to ask which applies.</p>
+
+      <h2>How long I keep it</h2>
+      <ul>
+        <li><strong>Enquiries, bookings and LinkedIn leads:</strong> up to 12 months after our last contact, unless you become a client.</li>
+        <li><strong>Client and accounting records:</strong> six years after the end of the financial year they relate to.</li>
+      </ul>
+
+      <h2>Cookies</h2>
+      <p>This site sets no analytics or advertising cookies. Cloudflare may set a cookie that is strictly necessary for security.</p>
+      <p>Talk pages show slides in a Microsoft viewer, which may set its own cookies. The booking page belongs to Cal.com and has its own policy. If I add analytics or advertising tags, I will update this page and ask for your consent first where the law requires it.</p>
+
+      <h2>Your rights</h2>
+      <p>You can ask me to:</p>
+      <ul>
+        <li>give you a copy of your data</li>
+        <li>correct it</li>
+        <li>delete it</li>
+        <li>restrict how I use it</li>
+        <li>transfer it to you or someone else, in some cases</li>
+      </ul>
+      <p><strong>You can object to my use of your data at any time.</strong> If you ask me to stop marketing to you, I will stop.</p>
+      <p>Email <a href={mail}>{profile.email}</a>. It's free, and I will reply within one month. I make no decisions about you by automated means alone.</p>
+
+      <h2>Complaints</h2>
+      <p>If you're unhappy with how I've handled your data, email <a href={mail}>{profile.email}</a> with "Data complaint" in the subject line. I will acknowledge it within 30 days, look into it without undue delay and tell you the outcome.</p>
+      <p>You can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a> or on 0303 123 1113.</p>
+
+      <h2>Changes</h2>
+      <p>I'll post any changes here and update the date at the top.</p>
+    </div>
+  </div>
+</BaseLayout>

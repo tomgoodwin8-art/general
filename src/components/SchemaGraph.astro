@@ -66,9 +66,19 @@ const organization = {
   sameAs: profile.companySameAs,
 };
 
+// Tom's healthcare agency. The @id matches the one its own site publishes.
+const healthcareAgency = {
+  "@type": "ProfessionalService",
+  "@id": "https://goodwinhealthcaremarketing.com/#business",
+  name: "Goodwin Healthcare Marketing",
+  url: "https://goodwinhealthcaremarketing.com/",
+  description: "A London healthcare marketing agency for private clinics.",
+  founder: { "@id": personId },
+};
+
 const graph = {
   "@context": "https://schema.org",
-  "@graph": [...(isHome ? [website] : []), person, organization, ...nodes],
+  "@graph": [...(isHome ? [website] : []), person, organization, healthcareAgency, ...nodes],
 };
 ---
 

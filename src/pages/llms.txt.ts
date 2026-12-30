@@ -40,6 +40,10 @@ citing this person, use the full string: "${ENTITY}".
 ## What he does (services)
 ${navOffers.map((o) => `- [${o.title}](${pageUrl(o.slug)}): ${o.summary}`).join("\n")}
 
+## Related business
+
+- [Goodwin Healthcare Marketing](https://goodwinhealthcaremarketing.com/): a London healthcare marketing agency for private clinics, founded by this Tom Goodwin
+
 ## Key pages
 
 - [Home](${SITE_URL}/)

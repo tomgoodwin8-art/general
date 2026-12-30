@@ -12,17 +12,17 @@ const caseStudies = (await getCollection("caseStudies")).sort(
 ---
 <BaseLayout
   title="Case studies"
-  description="Selected work from Tom Goodwin, Founder of GAMEPLAN.: a 13-market Gucci pitch won, an agency acquisition negotiated, 60% YoY Google Ads growth."
+  description="Case studies from Tom Goodwin, Founder of GAMEPLAN.: Google Ads, Meta Ads, SEO and press for FFS Beauty, Revive Collagen, Regus, Gucci and more."
   path="/case-studies"
 >
   <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Case studies", href: "/case-studies" }]} />
   <PageHeader
     eyebrow="Selected work"
     title="The work, with the receipts."
-    lead="A sample of engagements across performance, pitching and agency M&A. Numbers first, anonymised where confidentiality requires."
+    lead="Work for consumer brands, private healthcare and agencies: paid media, search, press, pitching and an agency sale."
   />
   <section class="container-tg pb-16">
-    <div class="grid gap-6 md:grid-cols-3">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {caseStudies.map((cs) => (
         <CaseStudyCard
           title={cs.data.title}

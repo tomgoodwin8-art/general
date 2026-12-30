@@ -90,8 +90,8 @@ const faqs = [
           </div>
           <a href="/case-studies" class="hidden sm:inline text-powder-deep font-medium underline underline-offset-4">All case studies →</a>
         </div>
-        <div class="grid gap-6 md:grid-cols-3">
-          {caseStudies.map((cs) => (
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {caseStudies.slice(0, 6).map((cs) => (
             <CaseStudyCard
               title={cs.data.title}
               client={cs.data.client}

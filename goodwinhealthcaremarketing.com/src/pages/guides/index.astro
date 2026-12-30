@@ -1,0 +1,18 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Close from "../../components/Close.astro";
+import { NAME } from "../../data/site";
+const guides = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title={`Guides for private clinics | ${NAME}`} description="Plain guides to clinic marketing in the UK: what it costs, how to choose an agency, and the advertising rules." path="/guides/">
+  <section class="band dark hero"><div>
+    <p class="crumb"><a href="/">Home</a> / Guides</p>
+    <h1>Guides for private clinics</h1>
+    <p class="lead">What marketing costs, how to choose an agency, and what the rules allow.</p>
+  </div></section>
+  <section class="band"><ul class="g3 svc">
+    {guides.map((g) => <li><a href={`/guides/${g.id}/`}><h3>{g.data.title}</h3><p>{g.data.description}</p><b>Read the guide</b></a></li>)}
+  </ul></section>
+  <Close />
+</Base>

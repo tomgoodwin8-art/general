@@ -207,3 +207,20 @@ details[open] summary::after{content:"\2212"}
 .doc{display:grid;gap:14px;max-width:70ch}
 .doc h2{font-size:28px;margin-top:28px}
 .doc ul{list-style:disc;padding-left:1.2em}
+
+/* guides */
+.article{max-width:760px}
+.article>*+*{margin-top:16px}
+.article h2{margin-top:52px;font-size:clamp(26px,3vw,34px);max-width:none}
+.article h3{margin-top:30px}
+.article ul,.article ol{padding-left:1.3em}
+.article ul{list-style:disc}
+.article ol{list-style:decimal}
+.article li+li{margin-top:8px}
+.article a{color:var(--deep)}
+.article table{display:block;overflow-x:auto;border-collapse:collapse;font-size:16px;margin-top:22px}
+.article th{text-align:left;background:var(--pale);font-weight:600}
+.article th,.article td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.article td:first-child{font-weight:600}
+@media(max-width:600px){.article table{font-size:14px}.article th,.article td{padding:9px 8px}}
+@media(max-width:380px){.head nav{gap:6px}.head nav a{font-size:14px}}

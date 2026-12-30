@@ -52,7 +52,7 @@ const graph = {
   <body>
     <header class="head">
       <a class="logo" href="/">Goodwin<small>Healthcare Marketing</small></a>
-      <nav aria-label="Main"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#compliance">Compliance</a><a href="/about/">About</a></nav>
+      <nav aria-label="Main"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#compliance">Compliance</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
       <a class="btn" href="/contact/">Talk to Tom</a>
     </header>
     <main><slot /></main>
@@ -63,7 +63,7 @@ const graph = {
         <p>A trading name of Hii Internet Group Ltd, registered in England and Wales, company number 14577835. Registered office: 71-75 Shelton Street, Covent Garden, London WC2H 9JQ.</p>
       </div>
       <div><h3>Services</h3><ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></div>
-      <div><h3>Company</h3><ul><li><a href="/case-studies/london-private-ultrasound/">Clinic case study</a></li><li><a href="/#models">Ways to work</a></li><li><a href="/about/">About Tom</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="/case-studies/london-private-ultrasound/">Clinic case study</a></li><li><a href="/guides/">Guides</a></li><li><a href="/#models">Ways to work</a></li><li><a href="/about/">About Tom</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>
       <div><h3>Contact</h3><ul><li><a href={CALL}>Book a call</a></li>{EMAIL && <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>}<li><a href="https://www.linkedin.com/in/thomasgoodwin/">LinkedIn</a></li></ul></div>
     </footer>
   </body>

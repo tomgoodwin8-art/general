@@ -5,7 +5,7 @@ import Cases from "../components/Cases.astro";
 import { FORM_URL } from "../data/site";
 ---
 <Base title="Contact | Goodwin Healthcare Marketing" description="Book a 20-minute call with Tom Goodwin about the clinic appointments you need to fill." path="/contact/">
-<section class="band dark hero"><div><p class="crumb"><a href="/">Home</a> / Contact</p><h1>Talk to Tom</h1><p class="lead">Book a 20-minute call. Please leave out any patient information.</p><div class="acts"><a class="btn" href="https://cal.eu/tom-goodwin-wpxjme">Book a call</a></div></div></section>
+<section class="band dark hero"><div><p class="crumb"><a href="/">Home</a> / Contact</p><h1>Talk to Tom</h1><p class="lead">Book a 20-minute call, or send the details below. Please leave out any patient information.</p><div class="acts"><a class="btn" href="https://cal.eu/tom-goodwin-wpxjme">Book a call</a></div></div></section>
 
 <section class="band"><div class="split start">{FORM_URL ? (
       <form action={FORM_URL} method="POST">

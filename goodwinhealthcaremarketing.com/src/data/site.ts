@@ -3,9 +3,9 @@ export const NAME = "Goodwin Healthcare Marketing";
 export const DESCRIPTION = "Goodwin Healthcare Marketing is a London healthcare marketing agency for private clinics, led by Tom Goodwin. Google Ads, SEO, AI search, booking journeys and tracking.";
 export const CALL = "https://cal.eu/tom-goodwin-wpxjme";
 
-/** Contact details come from build settings. Until they are set, the site shows call booking only. */
-export const EMAIL: string = import.meta.env.PUBLIC_CONTACT_EMAIL ?? "";
-export const FORM_URL: string = import.meta.env.PUBLIC_FORM_URL ?? "";
+/** Public contact address, chosen by Tom. The enquiry form delivers to it through FormSubmit. */
+export const EMAIL: string = import.meta.env.PUBLIC_CONTACT_EMAIL || "tomgoodwin8@gmail.com";
+export const FORM_URL: string = import.meta.env.PUBLIC_FORM_URL || `https://formsubmit.co/${EMAIL}`;
 
 /** Set to true to let search engines and AI crawlers index the site. */
 export const INDEXABLE = true;

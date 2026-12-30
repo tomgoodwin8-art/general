@@ -11,5 +11,5 @@ One Astro template, four websites, each served by its own Cloudflare Worker.
 
 - Pushing to the `goodwin-vertical-sites` branch builds and deploys all four.
 - Build one site locally: `SITE_KEY=vets npm run build:one`. Build all: `npm run build`.
-- The sites are hidden from search engines until `INDEXABLE` in `src/data/site.ts` is set to `true`.
+- Search engines can index the sites. To hide them, set `INDEXABLE` in `src/data/site.ts` to `false`.
 - Each site uses its own hello@ address. Cloudflare Email Routing forwards it, and FormSubmit delivers the form to it.

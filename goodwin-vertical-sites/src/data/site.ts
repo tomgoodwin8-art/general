@@ -19,8 +19,8 @@ export const CALL = "https://cal.eu/tom-goodwin-wpxjme";
 export const HEALTH = "https://goodwinhealthcaremarketing.com";
 export const PERSON = "https://tomgoodwin.london/#person";
 
-/** Set to true to let search engines and AI crawlers index all four sites. */
-export const INDEXABLE = false;
+/** Search engines and AI crawlers can index all four sites. Set to false to hide them. */
+export const INDEXABLE = true;
 
 export const faqSchema = (items: { q: string; a: string }[], id: string) => ({
   "@type": "FAQPage", "@id": id,

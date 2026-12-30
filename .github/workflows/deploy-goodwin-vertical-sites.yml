@@ -39,3 +39,20 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      # Tell Bing and other IndexNow engines which pages exist. Never fails the deploy.
+      - name: Notify search engines
+        continue-on-error: true
+        env:
+          SITE_KEY: ${{ matrix.key }}
+        run: |
+          sleep 20
+          python3 - <<'PY'
+          import glob, json, os, re, urllib.request
+          key = "ec57f39c8542cfc585a2eb7ce34121ba"
+          urls = sorted({u for f in glob.glob(f"dist/{os.environ['SITE_KEY']}/sitemap-[0-9]*.xml") for u in re.findall(r"<loc>(.*?)</loc>", open(f).read())})
+          host = urls[0].split("/")[2]
+          body = json.dumps({"host": host, "key": key, "keyLocation": f"https://{host}/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"})
+          print(host, len(urls), "URLs, status", urllib.request.urlopen(req, timeout=30).status)
+          PY

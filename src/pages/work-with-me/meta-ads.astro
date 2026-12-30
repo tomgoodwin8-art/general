@@ -1,0 +1,66 @@
+---
+import OfferLayout from "../../layouts/OfferLayout.astro";
+const path = "/work-with-me/meta-ads";
+const breadcrumb = [
+  { label: "Home", href: "/" },
+  { label: "Work with me", href: "/work-with-me" },
+  { label: "Meta Ads", href: path },
+];
+const faqs = [
+  { q: "What does a Meta Ads consultant do?", a: "A Meta Ads consultant plans and runs advertising on Facebook and Instagram. That covers tracking, account structure, audiences, creative testing, budgets and reporting." },
+  { q: "How much does a Meta Ads consultant cost?", a: "It depends on the scope, so I quote after a 20-minute call. You get the price in writing before you commit." },
+  { q: "Why have my Facebook ads stopped working?", a: "The usual causes are tired creative, broken tracking, too many small ad sets, or budget going to people who would have bought anyway. An account review shows which one you have before you change anything." },
+  { q: "Do you make the ads?", a: "I write the briefs, choose what to test and read the results. Your team or a creative partner makes the images and videos. I can recommend one if you need it." },
+  { q: "Should I spend on Meta or Google?", a: "Google captures people already searching for what you sell. Meta reaches people who aren't looking yet. Many consumer brands need both, and the split should follow new customers and profit." },
+];
+---
+<OfferLayout
+  title="Meta Ads consultant"
+  seoTitle="Meta & Facebook Ads Consultant, UK"
+  eyebrow="Paid social"
+  lead="Facebook and Instagram advertising for UK brands, planned around new customers and profit. Senior attention from the first call onwards."
+  description="Meta Ads consultant for UK brands. Facebook and Instagram campaigns, tracking and creative testing, judged on new customers and profit by a senior operator."
+  {path}
+  serviceName="Meta Ads Consultancy"
+  breadcrumb={breadcrumb}
+  faqs={faqs}
+  ctaHeading="Find out what Meta is really adding."
+  ctaBody="Book a 20-minute call or send a brief with your monthly spend and what you sell. I'll tell you whether I can help."
+>
+  <p><strong>I plan and run Meta Ads on Facebook and Instagram for UK brands that want to know what their spend brings in.</strong> I set the strategy and make the budget calls, and bring in a paid social specialist when an account needs one.</p>
+
+  <h2>When to call me</h2>
+  <ul>
+    <li>Meta reports strong sales and your bank account disagrees</li>
+    <li>Results fade a week or two after each new ad</li>
+    <li>Most of the budget goes to people who already know you</li>
+    <li>Your agency sends reports without telling you what to do next</li>
+  </ul>
+
+  <h2>What I do</h2>
+  <h3>Fix the tracking</h3>
+  <p>I check that sales and leads are recorded once and sent back to Meta correctly. Meta optimises towards the data it gets.</p>
+  <h3>Simplify the account</h3>
+  <p>Fewer campaigns give Meta more data to learn from. I separate new customers from existing ones, so you can see what each costs.</p>
+  <h3>Test creative with a purpose</h3>
+  <p>Each test answers one question about the product, the offer or the audience. Winners get budget and losers get switched off.</p>
+  <h3>Measure what Meta adds</h3>
+  <p>I compare Meta's reported sales with your own revenue, and run holdout tests where spend is large enough to give a clear answer.</p>
+
+  <h2>Who it's for</h2>
+  <p>UK consumer brands with a product that already sells, a steady supply of new images and video, and enough budget to test. If you have no creative and nobody to make it, sort that first.</p>
+
+  <h2>Why me</h2>
+  <ul>
+    <li><strong>15 years in performance marketing</strong> across Google, Meta and TikTok</li>
+    <li><strong>£20m+ in paid media managed</strong> as Search Director at Medialab</li>
+    <li><strong>One view across channels.</strong> I also run <a href="/work-with-me/ppc-consultant-london">Google Ads</a>, so I can judge Meta against the alternative</li>
+  </ul>
+
+  <h2>How it starts</h2>
+  <ol>
+    <li><strong>Call.</strong> Twenty minutes on your spend, your product and what isn't working.</li>
+    <li><strong>Review.</strong> You give me view-only access and I look at the account.</li>
+    <li><strong>Plan.</strong> You get a written plan and a price before you commit.</li>
+  </ol>
+</OfferLayout>

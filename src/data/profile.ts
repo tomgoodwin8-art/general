@@ -51,7 +51,7 @@ export const profile = {
     "Google Ads",
     "Answer Engine Optimisation",
     "Generative Engine Optimisation",
-    "ChatGPT Ads",
+    "Meta Ads",
     "Social commerce",
     "TikTok Shop",
     "Agentic commerce",
@@ -126,9 +126,6 @@ export const timeline = [
   { year: "2024", role: "GAMEPLAN.", note: "Founded the consultancy, full-time.", logo: "/images/timeline/gameplan-bw.png" },
 ] as const;
 
-/** Day rate in GBP. Fixed prices below are days of work at this rate. */
-export const DAY_RATE = 500;
-
 /** Navigation offers: the public services, in menu order. Hidden pages excluded. */
 export const navOffers = [
   {
@@ -136,39 +133,33 @@ export const navOffers = [
     slug: "/work-with-me/ai-marketing-operations",
     summary:
       "Move reporting, briefs, research and QA from your agency to AI systems your team runs.",
-    price: "£5,000 for 10 days",
   },
   {
     title: "AI Search Visibility",
     slug: "/work-with-me/ai-search-aeo",
     summary:
       "GEO and AI SEO: get named and cited in ChatGPT, Gemini, Perplexity and AI Overviews.",
-    price: "Audit £2,000",
   },
   {
-    title: "ChatGPT Ads",
-    slug: "/work-with-me/chatgpt-ads",
-    summary: "A planned, measured first test of OpenAI's ad platform.",
-    price: "£2,500 plus ad spend",
-  },
-  {
-    title: "TikTok Shop and Social Commerce",
-    slug: "/work-with-me/tiktok-shop-social-commerce",
-    summary:
-      "A margin model and 90-day launch plan for TikTok Shop, YouTube Shopping and Amazon.",
-    price: "£3,000 for 6 days",
-  },
-  {
-    title: "PPC and Google Ads",
+    title: "Google Ads",
     slug: "/work-with-me/ppc-consultant-london",
     summary: "Senior, hands-on management of Google Ads and Microsoft Ads.",
-    price: "From £1,500 a month",
+  },
+  {
+    title: "Meta Ads",
+    slug: "/work-with-me/meta-ads",
+    summary:
+      "Facebook and Instagram campaigns judged on new customers and profit.",
+  },
+  {
+    title: "TikTok Shop",
+    slug: "/work-with-me/tiktok-shop",
+    summary: "A margin model and 90-day launch plan before you commit stock.",
   },
   {
     title: "Fractional Head of Performance",
     slug: "/work-with-me/fractional-performance-leadership",
     summary: "Senior marketing leadership by the day for brands and agencies.",
-    price: "£500 a day",
   },
 ] as const;
 

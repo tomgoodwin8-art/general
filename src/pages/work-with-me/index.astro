@@ -8,7 +8,7 @@ import CTASection from "../../components/CTASection.astro";
 import { navOffers, pageUrl } from "../../data/profile";
 
 const faqs = [
-  { q: "How much does Tom Goodwin charge?", a: "Tom Goodwin's day rate is £500. Fixed-price projects run from £1,500 for a Google Ads audit to £5,000 for replacing an agency with AI. Managed PPC costs £1,500 a month or 8% of media spend, whichever is greater." },
+  { q: "What services does Tom Goodwin offer?", a: "Tom Goodwin offers six services: replacing an agency with AI, AI search visibility, Google Ads, Meta Ads, TikTok Shop, and fractional Head of Performance cover." },
   { q: "Who does Tom Goodwin work with?", a: "Mostly UK consumer brands with 11 to 500 staff, private healthcare providers, and marketing agencies that need senior cover." },
   { q: "Which service should I start with?", a: "Start with the problem. If your agency costs too much, look at replacing it with AI. If AI tools don't mention you, start with the visibility audit. If your ad spend isn't paying back, start with the Google Ads audit." },
   { q: "Do you work with companies outside London?", a: "Yes. I'm based in London and work remotely with companies across the UK." },
@@ -27,8 +27,8 @@ const listNode = {
 ---
 <BaseLayout
   title="Work with me"
-  seoTitle="AI, Social Commerce & PPC Consultant, London"
-  description="AI marketing, AI search visibility, ChatGPT Ads, TikTok Shop, PPC and fractional leadership from Tom Goodwin in London. £500 a day, with fixed prices."
+  seoTitle="AI & Paid Media Consultant, London"
+  description="Replace your agency with AI, AI search visibility, Google Ads, Meta Ads, TikTok Shop and fractional leadership, from Tom Goodwin in London."
   path="/work-with-me"
   schemaNodes={[listNode]}
 >
@@ -36,12 +36,12 @@ const listNode = {
   <PageHeader
     eyebrow="Work with me"
     title="Six ways to put me to work."
-    lead="AI, social commerce and paid media for UK brands, done by the person you hire. £500 a day, with fixed prices for defined projects."
+    lead="AI, paid media and social commerce for UK brands, led by a senior operator with 15 years in performance marketing."
   />
   <section class="container-tg pb-16">
     <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {navOffers.map((o, i) => (
-        <OfferCard title={o.title} slug={o.slug} summary={o.summary} price={o.price} index={i} />
+        <OfferCard title={o.title} slug={o.slug} summary={o.summary} index={i} />
       ))}
     </div>
   </section>
@@ -53,7 +53,7 @@ const listNode = {
         <li><strong>Private healthcare providers.</strong> You need patients to find you without breaking <a href="/work-with-me/paid-media-strategy/private-healthcare">advertising rules</a>.</li>
         <li><strong>Marketing agencies.</strong> You need senior cover, or want AI in your own delivery.</li>
       </ul>
-      <p>I'm the wrong choice if you want a large creative team, daily content production or the cheapest quote.</p>
+      <p>I'm the wrong choice if you want a large creative team or daily content production.</p>
 
       <h2>Which one to start with</h2>
       <table>
@@ -61,9 +61,9 @@ const listNode = {
         <tbody>
           <tr><td>The agency retainer isn't earning its fee</td><td><a href="/work-with-me/ai-marketing-operations">Replace your agency with AI</a></td></tr>
           <tr><td>ChatGPT recommends your competitors</td><td><a href="/work-with-me/ai-search-aeo">AI visibility audit</a></td></tr>
-          <tr><td>You want to try AI advertising safely</td><td><a href="/work-with-me/chatgpt-ads">ChatGPT Ads test</a></td></tr>
-          <tr><td>You're unsure TikTok Shop would make money</td><td><a href="/work-with-me/tiktok-shop-social-commerce">Social commerce launch plan</a></td></tr>
-          <tr><td>Ad spend is up and profit isn't</td><td><a href="/work-with-me/paid-media-strategy/google-ads-audit">Google Ads audit</a></td></tr>
+          <tr><td>Facebook and Instagram ads have stopped paying back</td><td><a href="/work-with-me/meta-ads">Meta Ads</a></td></tr>
+          <tr><td>You're unsure TikTok Shop would make money</td><td><a href="/work-with-me/tiktok-shop">TikTok Shop launch plan</a></td></tr>
+          <tr><td>Google spend is up and profit isn't</td><td><a href="/work-with-me/ppc-consultant-london">Google Ads</a></td></tr>
           <tr><td>Nobody senior owns performance</td><td><a href="/work-with-me/fractional-performance-leadership">Fractional Head of Performance</a></td></tr>
         </tbody>
       </table>

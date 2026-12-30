@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import Close from "../components/Close.astro";
+import Faq from "../components/Faq.astro";
+import { site, NAME } from "../data/site";
+const more = [
+  { q: "Is this the Tom Goodwin who wrote Digital Darwinism?", a: "No. That is a different Tom Goodwin. This one wrote <em>Don’t Work Harder</em> and works in performance marketing in London." },
+  { q: "Where can I see more of his work?", a: 'At <a href="https://tomgoodwin.london/">tomgoodwin.london</a> and on <a href="https://www.linkedin.com/in/thomasgoodwin/">LinkedIn</a>. He also runs <a href="https://goodwinhealthcaremarketing.com/">Goodwin Healthcare Marketing</a>.' },
+];
+---
+<Base title={`About Tom Goodwin | ${NAME}`} description={site.about.lead} path="/about/">
+<section class="band dark hero"><div><p class="crumb"><a href="/">Home</a> / About</p><h1>Tom Goodwin, founder</h1><p class="lead">{site.about.lead}</p></div></section>
+<section class="band pink"><dl class="stats three"><div><dt>advertising spend managed at Medialab</dt><dd>£20m+</dd></div><div><dt>markets in his current global role</dt><dd>13</dd></div><div><dt>the year he started in performance marketing</dt><dd>2010</dd></div></dl></section>
+<section class="band dark"><div class="split start"><h2>{site.about.whyH}</h2><div>{site.about.why.map((p, i) => <p class="lead" style={i === 0 ? "margin-top:0" : ""}>{p}</p>)}</div></div></section>
+<section class="band"><h2 class="top">Career in brief</h2>
+  <ol class="time">
+  <li><b>2026 to now</b><h3>ghd</h3><p>Global Head of Performance, on a fixed-term contract.</p></li>
+  <li><b>2024 to now</b><h3>GAMEPLAN.</h3><p>Founder. A performance, media and technology consultancy.</p></li>
+  <li><b>2023 to 2024</b><h3>Medialab Group</h3><p>Search Director. Led a team of 15 and £20m+ of advertising spend.</p></li>
+  <li><b>2021 to 2023</b><h3>Ascend Global</h3><p>Managing Director. Negotiated the agency’s sale in February 2022.</p></li>
+  <li><b>2010 to 2021</b><h3>Agency and in-house roles</h3><p>Just, Croud, The Present Finder, The Sofa &amp; Chair Company and Assembly.</p></li></ol>
+  <p class="note">The <a href="https://goodwinhealthcaremarketing.com/about/">full career history</a>, with results, is on our healthcare site.</p></section>
+<section class="band pink"><div class="split start"><h2>More about Tom</h2><div><Faq items={more} /></div></div></section>
+<Close />
+</Base>

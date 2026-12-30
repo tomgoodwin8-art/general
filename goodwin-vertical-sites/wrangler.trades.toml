@@ -1,0 +1,15 @@
+name = "goodwintradesmarketing-com"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+workers_dev = false
+
+routes = [
+  { pattern = "goodwintradesmarketing.com", custom_domain = true },
+  { pattern = "www.goodwintradesmarketing.com", custom_domain = true },
+]
+
+[assets]
+directory = "./dist/trades"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"

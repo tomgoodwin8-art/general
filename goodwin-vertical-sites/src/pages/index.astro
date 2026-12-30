@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import Close from "../components/Close.astro";
+import Cases from "../components/Cases.astro";
+import Faq from "../components/Faq.astro";
+import Art from "../components/Art.astro";
+import { site, SITE, faqSchema } from "../data/site";
+const h = site.home;
+---
+<Base title={h.title} description={site.description} path="/" schema={[faqSchema(h.faq, `${SITE}/#faq`)]}>
+<section class="band dark hero art"><div><h1>{h.h1}</h1><p class="lead">{h.lead}</p><div class="acts"><a class="btn" href="/contact/">Talk to Tom</a><a href={h.second[1]}>{h.second[0]}</a></div></div><Art /></section>
+<section class="band trust"><p>{h.trust}</p><ul class="logos">{h.logos.map((l) => <li>{l}</li>)}</ul></section>
+<section class="band"><div class="top"><h2>{h.shift.h}</h2><p class="lead">{h.shift.lead}</p></div>
+  <ol class="shift">{h.shift.steps.map(([a, b, c]) => <li><span>{a}</span><h3>{b}</h3><p>{c}</p></li>)}</ol><p class="lead">{h.shift.end}</p></section>
+<section class="band pink need"><h2 class="top">{h.stats.h}</h2>
+  <dl class="stats">{h.stats.items.map((s) => <div><dt>{s.t}<small>{s.u ? <a href={s.u}>Source: {s.s}</a> : `Source: ${s.s}`}</small></dt><dd>{s.v}</dd></div>)}</dl><p class="note">{h.stats.note}</p></section>
+<section class="band" id="services"><h2 class="top">{h.servicesH}</h2>
+  <ul class="g3 svc">{site.services.map((s) => <li><a href={`/services/${s.slug}/`}><svg viewBox="0 0 44 44" aria-hidden="true"><Fragment set:html={s.icon} /></svg><h3>{s.name}</h3><p>{s.card}</p><b>See the service</b></a></li>)}</ul></section>
+{site.sectors && <section class="band pink"><h2 class="top">{site.sectorsH}</h2>
+  <ul class="g4 svc white">{site.sectors.map((s) => <li><a href={`/trades/${s.slug}/`}><h3>{s.name}</h3><p>{s.search}</p><b>See the page</b></a></li>)}</ul></section>}
+<section class="band dark" id="work"><h2 class="top">Results from Tom’s work</h2><Cases /><p class="note">{h.workNote}</p></section>
+<section class="band pink" id="rules"><div class="split"><div><h2>{h.rules.h}</h2><p class="lead">{h.rules.lead} Read our <a href={h.rules.guide[1]}>{h.rules.guide[0]}</a>.</p>
+  <ul class="pts">{h.rules.pts.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ul></div>
+  <figure class="panel"><p>{h.rules.panel}</p><ul class="checks">{h.rules.checks.map(([a, b, ok]) => <li><span>{a}</span><b class={ok ? "" : "wait"}>{b}</b></li>)}</ul><figcaption class="note">An example of the checklist we work from. It does not replace legal advice.</figcaption></figure></div></section>
+<section class="band" id="models"><h2 class="top">{h.models.h}</h2>
+  <ul class="g4 model">{h.models.items.map(([a, b, c]) => <li><h3>{a}</h3><p>{b}</p><small><b>Suits</b>{c}</small></li>)}</ul><p class="note" set:html={h.models.note} /></section>
+<section class="band pink"><div class="split start"><h2>Before you get in touch</h2><div><Faq items={h.faq} /></div></div></section>
+<Close />
+</Base>

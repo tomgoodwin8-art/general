@@ -1,0 +1,18 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Close from "../../components/Close.astro";
+import { site, NAME } from "../../data/site";
+const guides = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title={`${site.guides.h} | ${NAME}`} description={site.guides.description} path="/guides/">
+  <section class="band dark hero"><div>
+    <p class="crumb"><a href="/">Home</a> / Guides</p>
+    <h1>{site.guides.h}</h1>
+    <p class="lead">{site.guides.lead}</p>
+  </div></section>
+  <section class="band"><ul class="g3 svc">
+    {guides.map((g) => <li><a href={`/guides/${g.id}/`}><h3>{g.data.title}</h3><p>{g.data.description}</p><b>Read the guide</b></a></li>)}
+  </ul></section>
+  <Close />
+</Base>

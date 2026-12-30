@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import Faq from "../components/Faq.astro";
+import { site, SITE, NAME, EMAIL, CALL, FORM_URL } from "../data/site";
+const c = site.contact;
+---
+<Base title={`Contact | ${NAME}`} description={c.description} path="/contact/">
+<section class="band dark hero"><div><p class="crumb"><a href="/">Home</a> / Contact</p><h1>Talk to Tom</h1><p class="lead">{c.lead}</p><div class="acts"><a class="btn" href={CALL}>Book a call</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div></div></section>
+<section class="band"><div class="split start">
+  <form action={FORM_URL} method="POST">
+    <input type="hidden" name="_subject" value={`Website enquiry: ${NAME}`}>
+    <input type="hidden" name="_next" value={`${SITE}/thanks/`}>
+    <input type="text" name="_honey" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label for="name">Name<input id="name" name="name" type="text" required maxlength="120" autocomplete="name"></label>
+    <label for="email">Work email<input id="email" name="email" type="email" required maxlength="200" autocomplete="email"></label>
+    <label for="company">{c.company}<input id="company" name="company" type="text" required maxlength="160" autocomplete="organization"></label>
+    <label for="website">Website<input id="website" name="website" type="text" inputmode="url" maxlength="200"></label>
+    <label for="budget">Monthly marketing budget<select id="budget" name="budget">{c.budgets.map((b) => <option>{b}</option>)}</select></label>
+    <label for="message">{c.message}<textarea id="message" name="message" rows="5" required maxlength="4000"></textarea></label>
+    <button class="btn">Send enquiry</button>
+    <p class="note" style="margin:0">Your details are used to reply to you. See the <a href="/privacy/">privacy policy</a>.</p></form>
+  <div><h2>What happens next</h2>
+    <ol class="pts"><li><h3>Tom prepares</h3><p>{c.next}</p></li><li><h3>You talk</h3><p>Twenty minutes on your spare capacity, your area and what you spend now.</p></li><li><h3>You decide</h3><p>You get a clear view of what he would do first, including if that is nothing.</p></li></ol></div></div></section>
+<section class="band pink"><div class="split start"><h2>Before you write</h2><div><Faq items={[{ q: "What should I bring to the call?", a: c.bring }, c.other]} /></div></div></section>
+</Base>

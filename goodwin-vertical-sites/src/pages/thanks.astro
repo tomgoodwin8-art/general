@@ -1,0 +1,8 @@
+---
+import Base from "../layouts/Base.astro";
+import { NAME, CALL } from "../data/site";
+---
+<Base title={`Enquiry sent | ${NAME}`} description="Your enquiry has gone to Tom." path="/thanks/" noindex>
+  <section class="band dark hero"><div><h1>Thank you</h1><p class="lead">Your enquiry has gone to Tom.</p></div></section>
+  <section class="band"><p>To fix a time now, <a href={CALL}>book a 20-minute call</a>.</p></section>
+</Base>

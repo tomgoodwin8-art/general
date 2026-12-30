@@ -1,0 +1,4 @@
+---
+const { items } = Astro.props;
+---
+{items.map((f: { q: string; a: string }) => <details><summary>{f.q}</summary><p set:html={f.a} /></details>)}

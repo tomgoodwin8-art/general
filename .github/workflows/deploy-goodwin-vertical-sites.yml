@@ -1,0 +1,41 @@
+name: Deploy Goodwin vertical sites
+
+on:
+  push:
+    branches: [goodwin-vertical-sites]
+    paths:
+      - "goodwin-vertical-sites/**"
+      - ".github/workflows/deploy-goodwin-vertical-sites.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: goodwin-vertical-sites
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        key: [dental, vets, trades, care]
+    defaults:
+      run:
+        working-directory: goodwin-vertical-sites
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build:one
+        env:
+          SITE_KEY: ${{ matrix.key }}
+      - name: Deploy to Cloudflare
+        run: npx wrangler deploy -c wrangler.${{ matrix.key }}.toml
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

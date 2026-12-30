@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Close from "../../components/Close.astro";
+import { NAME, SITE, PERSON } from "../../data/site";
+
+export async function getStaticPaths() {
+  const guides = await getCollection("guides");
+  return guides.map((g) => ({ params: { slug: g.id }, props: { g } }));
+}
+const { g } = Astro.props;
+const { Content } = await render(g);
+const path = `/guides/${g.id}/`;
+const day = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const schema = {
+  "@type": "Article", "@id": `${SITE}${path}#article`, headline: g.data.title, description: g.data.description,
+  datePublished: iso(g.data.published), dateModified: iso(g.data.updated), inLanguage: "en-GB", image: `${SITE}/og.png`,
+  author: { "@id": PERSON }, publisher: { "@id": `${SITE}/#business` },
+  mainEntityOfPage: { "@id": SITE + path },
+};
+---
+<Base title={`${g.data.seoTitle} | ${NAME}`} description={g.data.description} path={path} schema={[schema]}>
+  <section class="band dark hero"><div>
+    <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Guides</a></p>
+    <h1>{g.data.title}</h1>
+    <p class="lead">{g.data.lead}</p>
+    <p class="note">By <a href="/about/">Tom Goodwin</a>. Updated <time datetime={iso(g.data.updated)}>{day(g.data.updated)}</time>.</p>
+  </div></section>
+  <section class="band"><article class="article"><Content /></article></section>
+  <Close />
+</Base>

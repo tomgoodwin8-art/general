@@ -1,0 +1,20 @@
+---
+import Base from "../../layouts/Base.astro";
+import Close from "../../components/Close.astro";
+import Faq from "../../components/Faq.astro";
+import { site, NAME, SITE, faqSchema } from "../../data/site";
+export function getStaticPaths() { return (site.sectors ?? []).map((s) => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props;
+const path = `/trades/${s.slug}/`;
+const schema = { "@type": "Service", "@id": `${SITE}${path}#service`, name: s.heading, description: s.lead, provider: { "@id": `${SITE}/#business` }, areaServed: "GB" };
+---
+<Base title={`${s.heading} | ${NAME}`} description={s.lead} path={path} schema={[schema, faqSchema(s.faq, `${SITE}${path}#faq`)]}>
+  <section class="band dark hero"><div>
+    <p class="crumb"><a href="/">Home</a> / {s.name}</p>
+    <h1>{s.heading}</h1><p class="lead">{s.lead}</p>
+    <div class="acts"><a class="btn" href="/contact/">Talk to Tom</a><a href="/services/seo-for-tradesmen/">See SEO for tradesmen</a></div>
+  </div></section>
+  <section class="band"><h2 class="top">What works in this trade</h2><ul class="runs two">{s.points.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ul></section>
+  <section class="band pink"><div class="split start"><h2>Common questions</h2><div><Faq items={s.faq} /></div></div></section>
+  <Close />
+</Base>

@@ -6,6 +6,17 @@
 
 export const SITE_URL = "https://tomgoodwin.london";
 
+/**
+ * Absolute URL for a page, with the trailing slash the live host serves.
+ * Paths without it 308-redirect, so canonicals and schema must include it.
+ */
+export function pageUrl(path: string): string {
+  const url = new URL(path, SITE_URL);
+  const isFile = /\.[a-z0-9]+$/i.test(url.pathname);
+  if (!isFile && !url.pathname.endsWith("/")) url.pathname += "/";
+  return url.href;
+}
+
 /** Canonical entity string — use verbatim in titles, bylines, schema, OG (§1.2). */
 export const ENTITY = "Tom Goodwin, Founder of GAMEPLAN.";
 

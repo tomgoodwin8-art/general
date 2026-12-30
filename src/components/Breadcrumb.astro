@@ -1,5 +1,5 @@
 ---
-import { SITE_URL } from "../data/profile";
+import { pageUrl } from "../data/profile";
 interface Props { items: { label: string; href: string }[]; }
 const { items } = Astro.props;
 
@@ -10,7 +10,7 @@ const schema = {
     "@type": "ListItem",
     position: i + 1,
     name: it.label,
-    item: new URL(it.href, SITE_URL).href,
+    item: pageUrl(it.href),
   })),
 };
 ---

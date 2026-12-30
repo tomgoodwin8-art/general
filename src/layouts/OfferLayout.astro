@@ -4,10 +4,12 @@ import Breadcrumb from "../components/Breadcrumb.astro";
 import PageHeader from "../components/PageHeader.astro";
 import FAQ from "../components/FAQ.astro";
 import CTASection from "../components/CTASection.astro";
-import { SITE_URL } from "../data/profile";
+import { SITE_URL, pageUrl } from "../data/profile";
 
 interface Props {
   title: string;
+  /** Search title, if it should differ from the on-page title. */
+  seoTitle?: string;
   eyebrow?: string;
   lead: string;
   /** Meta description. */
@@ -22,7 +24,7 @@ interface Props {
 }
 
 const {
-  title, eyebrow, lead, description, path, serviceName,
+  title, seoTitle, eyebrow, lead, description, path, serviceName,
   breadcrumb, faqs, ctaHeading, ctaBody, noindex = false,
 } = Astro.props;
 
@@ -30,7 +32,7 @@ const serviceNode = {
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}${path}#service`,
   name: serviceName,
-  url: new URL(path, SITE_URL).href,
+  url: pageUrl(path),
   description,
   provider: { "@id": `${SITE_URL}/#person` },
   areaServed: "GB",
@@ -39,6 +41,7 @@ const serviceNode = {
 ---
 <BaseLayout
   {title}
+  {seoTitle}
   {description}
   {path}
   {noindex}

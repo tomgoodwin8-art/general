@@ -1,8 +1,10 @@
 ---
-import { SITE_URL, ENTITY, DISAMBIGUATION } from "../data/profile";
+import { SITE_URL, ENTITY, DISAMBIGUATION, pageUrl } from "../data/profile";
 
 interface Props {
   title: string;
+  /** Search title, if it should differ from the on-page title. */
+  seoTitle?: string;
   description: string;
   /** Path-relative canonical, e.g. "/about". Defaults to current. */
   path?: string;
@@ -15,6 +17,7 @@ interface Props {
 
 const {
   title,
+  seoTitle,
   description,
   path,
   ogImage = "/images/og-default.png",
@@ -25,9 +28,9 @@ const {
 
 // Homepage leads with the clean name so it matches the WebSite schema and
 // og:site_name ("Tom Goodwin"). Inner pages keep the canonical entity string (§1.2, §10).
-const fullTitle = isHome ? `Tom Goodwin | ${title}` : `${title} | ${ENTITY}`;
+const fullTitle = isHome ? `Tom Goodwin | ${title}` : `${seoTitle ?? title} | ${ENTITY}`;
 const canonicalPath = path ?? Astro.url.pathname;
-const canonical = new URL(canonicalPath, SITE_URL).href.replace(/\/$/, "") || SITE_URL;
+const canonical = pageUrl(canonicalPath);
 const ogUrl = new URL(ogImage, SITE_URL).href;
 const ogDescription = description || DISAMBIGUATION;
 ---

@@ -3,7 +3,7 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import CTASection from "../../components/CTASection.astro";
-import { SITE_URL } from "../../data/profile";
+import { SITE_URL, pageUrl } from "../../data/profile";
 
 export async function getStaticPaths() {
   const items = await getCollection("caseStudies");
@@ -21,7 +21,7 @@ const articleNode = {
   description: item.data.description,
   author: { "@id": `${SITE_URL}/#person` },
   publisher: { "@id": `${SITE_URL}/#gameplan` },
-  mainEntityOfPage: new URL(path, SITE_URL).href,
+  mainEntityOfPage: pageUrl(path),
 };
 ---
 <BaseLayout

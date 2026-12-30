@@ -4,5 +4,5 @@ Astro site, served by a Cloudflare Worker. Pushing to the `goodwin-healthcare-ma
 
 - Service copy and settings: `src/data/site.ts`
 - Pages: `src/pages`. Colours and layout: `src/styles/global.css`
-- Hidden from search engines until `INDEXABLE` in `src/data/site.ts` is `true`.
+- Search engines can index the site. To hide it, set `INDEXABLE` in `src/data/site.ts` to `false`.
 - To show an email address and the enquiry form, add repository variables `GHM_CONTACT_EMAIL` and `GHM_FORM_URL` in GitHub, then run the deploy workflow.

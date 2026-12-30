@@ -8,7 +8,7 @@ export const EMAIL: string = import.meta.env.PUBLIC_CONTACT_EMAIL ?? "";
 export const FORM_URL: string = import.meta.env.PUBLIC_FORM_URL ?? "";
 
 /** Set to true to let search engines and AI crawlers index the site. */
-export const INDEXABLE = false;
+export const INDEXABLE = true;
 
 export const services = [
   {

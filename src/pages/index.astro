@@ -8,7 +8,6 @@ import CaseStudyCard from "../components/CaseStudyCard.astro";
 import BlogCard from "../components/BlogCard.astro";
 import TestimonialBlock from "../components/TestimonialBlock.astro";
 import SpeakingStrip from "../components/SpeakingStrip.astro";
-import NewsletterForm from "../components/NewsletterForm.astro";
 import FAQ from "../components/FAQ.astro";
 import ContactPaths from "../components/ContactPaths.astro";
 import { navOffers } from "../data/profile";
@@ -125,15 +124,4 @@ const faqs = [
   <TestimonialBlock />
   <ContactPaths />
   <FAQ items={faqs} heading="Common questions" />
-
-  <!-- Newsletter: subordinate, footer-adjacent, off the primary path (CRO task 7). -->
-  <section class="border-t border-grey-100" aria-labelledby="nl-heading">
-    <div class="container-tg py-12 grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-      <div>
-        <h2 id="nl-heading" class="display text-xl font-medium">Prefer to read first?</h2>
-        <p class="text-grey-400 text-sm mt-1" style="color:#6b7280">Performance and AI marketing notes, occasionally, no filler.</p>
-      </div>
-      <NewsletterForm compact />
-    </div>
-  </section>
 </BaseLayout>

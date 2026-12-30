@@ -1,9 +1,11 @@
-// Send www to the main domain, then serve the built site.
+// Send www and http to the main https address, then serve the built site.
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname.startsWith("www.")) {
-      url.hostname = url.hostname.slice(4);
+    const isWww = url.hostname.startsWith("www.");
+    if (isWww || url.protocol === "http:") {
+      if (isWww) url.hostname = url.hostname.slice(4);
+      url.protocol = "https:";
       return Response.redirect(url.href, 301);
     }
     return env.ASSETS.fetch(request);

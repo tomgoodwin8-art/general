@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import { EMAIL, FORM_URL } from "../data/site";
+---
+<Base title="Privacy policy | Goodwin Healthcare Marketing" description="We collect what you send us, use it to reply and to work with you, and do not sell it." path="/privacy/">
+  <section class="band dark hero"><div><h1>Privacy policy</h1><p class="lead">We collect what you send us, use it to reply and to work with you, and do not sell it.</p></div></section>
+  <section class="band"><div class="doc">
+    <p>Updated 30 December 2026.</p>
+    <h2 style="margin-top:0">Who is responsible</h2>
+    <p>Hii Internet Group Ltd, trading as Goodwin Healthcare Marketing, is the controller of your personal data. It is registered in England and Wales, company number 14577835. Contact Tom Goodwin at {EMAIL ? <a href={`mailto:${EMAIL}`}>{EMAIL}</a> : "the registered office address below"}.</p>
+    <h2>What we collect and why</h2>
+    <ul>
+      <li><strong>Enquiries:</strong> your name, contact details, company and message, so we can reply. Legal basis: legitimate interests, or steps before a contract where you ask for them.</li>
+      <li><strong>Calls:</strong> your name, email, chosen time and anything you add to the booking. Legal basis: the same.</li>
+      <li><strong>Clients:</strong> contact, contract and billing details. Legal basis: contract and legal obligation.</li>
+      <li><strong>Visits:</strong> technical data such as your IP address and browser, handled by the hosting provider to deliver and protect the site. Legal basis: legitimate interests.</li>
+    </ul>
+    <p>Our legitimate interests are answering enquiries, winning work and running a secure website. Please do not send patient information through this site. You do not have to give us any data, but we cannot reply without contact details.</p>
+    <h2>Who else handles it</h2>
+    <p>Cloudflare hosts the site and Cal.com runs call bookings. {FORM_URL && "FormSubmit delivers the enquiry form to our inbox. "}Google provides our inbox. We may also share data with professional advisers, or where the law requires it.</p>
+    <p>Some of these companies process data outside the UK, including in the United States. UK law then requires a safeguard, such as an adequacy decision or approved contract terms. Contact us to ask which applies.</p>
+    <h2>How long we keep it</h2>
+    <p>Enquiries and bookings are kept for up to 12 months after our last contact, unless you become a client. Client and accounting records are kept for six years after the end of the financial year they relate to.</p>
+    <h2>Cookies</h2>
+    <p>This site sets no analytics or advertising cookies. Cloudflare may set a cookie that is strictly necessary for security. The booking page belongs to Cal.com and has its own policy.</p>
+    <h2>Your rights</h2>
+    <p>You can ask us for a copy of your data, or ask us to correct it, delete it, restrict its use or transfer it. <strong>You can object to our use of your data at any time.</strong> It is free, and we will reply within one month. We make no decisions about you by automated means alone.</p>
+    <h2>Complaints</h2>
+    <p>Contact us and mark your message “Data complaint”. We will acknowledge it within 30 days, look into it without undue delay and tell you the outcome. You can also complain to the Information Commissioner’s Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a> or on 0303 123 1113.</p>
+    <h2>Address</h2>
+    <p>Hii Internet Group Ltd, 71-75 Shelton Street, Covent Garden, London WC2H 9JQ.</p>
+  </div></section>
+</Base>

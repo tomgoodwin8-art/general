@@ -1,0 +1,79 @@
+---
+import Base from "../layouts/Base.astro";
+import Close from "../components/Close.astro";
+import Cases from "../components/Cases.astro";
+import BookingArt from "../components/BookingArt.astro";
+import { services } from "../data/site";
+---
+<Base title="Healthcare marketing agency London | Goodwin Healthcare Marketing" description="Goodwin Healthcare Marketing is a London healthcare marketing agency for private clinics, led by Tom Goodwin. Google Ads, SEO, AI search, booking journeys and tracking." path="/">
+<section class="band dark hero art"><div><h1>Healthcare marketing agency in London</h1><p class="lead">Goodwin Healthcare Marketing helps private clinics fill the right appointments through search, advertising and better booking journeys. Tom Goodwin leads the work, with more than 15 years in performance marketing.</p><div class="acts"><a class="btn" href="/contact/">Talk to Tom</a><a href="/case-studies/london-private-ultrasound/">See the clinic case study</a></div></div><BookingArt /></section>
+
+
+<section class="band pink trust"><p>Health, charity and consumer names Tom has worked on, in agency, in-house and consultancy roles</p>
+    <ul class="logos">
+    <li>London Private Ultrasound</li>
+    <li>PushDR</li>
+    <li>DNA Nudge</li>
+    <li>Great Ormond Street Hospital Charity</li>
+    <li>Alzheimer’s Society</li>
+    <li>Marie Curie</li>
+    <li>Revive Collagen</li>
+    <li>FFS Beauty</li></ul></section>
+
+
+<section class="band"><div class="top">
+    <h2>How patients choose has changed</h2><p class="lead">A referral used to settle it. More patients now do their own checking before they call.</p></div>
+    <ol class="shift">
+    <li><span>Then</span><h3>The GP referred them</h3><p>One letter, one consultant, few questions.</p></li>
+    <li><span>Next</span><h3>They searched for it</h3><p>The clinic near the top of Google got the call.</p></li>
+    <li><span>Now</span><h3>They check, then book</h3><p>Reviews, prices, credentials and AI answers are compared before anyone picks up the phone.</p></li></ol><p class="lead">A clinic has to be found, trusted and easy to book. A weakness in one wastes the money spent on the other two.</p></section>
+
+
+<section class="band pink need">
+    <h2 class="top">The demand is there</h2>
+    <dl class="stats "><div><dt>private hospital admissions in the UK, 2025<small><a href="https://www.phin.org.uk/news/private-market-update-june-2026-uk">Source: PHIN, June 2026</a></small></dt><dd>953,000</dd></div><div><dt>of those paid for by the patient<small><a href="https://www.phin.org.uk/news/private-market-update-june-2026-uk">Source: PHIN, June 2026</a></small></dt><dd>283,000</dd></div><div><dt>self-pay admissions, Q1 2026 against Q1 2025<small><a href="https://www.phin.org.uk/news/private-market-update-sept-2026-uk">Source: PHIN, September 2026</a></small></dt><dd>+7.7%</dd></div><div><dt>NHS treatments waiting to start in England, October 2026<small><a href="https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/">Source: NHS England, December 2026</a></small></dt><dd>7.4m</dd></div></dl><p class="note">Admissions cover inpatient and day-case care, not scans or outpatient visits. PHIN says the 2026 self-pay rise was concentrated in a few procedures, with cataract surgery making up 46% of it.</p></section>
+
+
+<section class="band" id="services">
+    <h2 class="top">Six services, one patient journey</h2>
+    <ul class="g3 svc">
+      {services.map((s) => (
+        <li><a href={`/services/${s.slug}/`}><svg viewBox="0 0 44 44" aria-hidden="true"><Fragment set:html={s.icon} /></svg><h3>{s.name}</h3><p>{s.card}</p><b>See {s.name[0].toLowerCase() + s.name.slice(1)}</b></a></li>
+      ))}
+    </ul></section>
+
+
+<section class="band dark" id="work">
+    <h2 class="top">Results from Tom’s work</h2><Cases /><p class="note">The first result comes from a private clinic. The other two come from consumer and agency roles, and are here to show the same skills at scale.</p></section>
+
+
+<section class="band pink" id="compliance"><div class="split"><div>
+    <h2>Checked before it goes live</h2><p class="lead">Healthcare advertising carries rules that other sectors do not. The checks are part of the work.</p>
+    <ul class="pts">
+    <li><h3>Advertising rules</h3><p>Claims are checked against the CAP Code, with evidence on file. Prescription-only medicines are never advertised to the public.</p></li>
+    <li><h3>Platform policies</h3><p>Google and Meta healthcare restrictions are settled before launch.</p></li>
+    <li><h3>Patient data</h3><p>Health data has extra protection under UK GDPR. Tags wait for consent and health details stay out of ad platforms.</p></li></ul></div><figure class="panel"><p>Pre-launch check</p>
+    <ul class="checks">
+    <li><span>Claims have evidence</span><b>Passed</b></li>
+    <li><span>No prescription-only medicine named</span><b>Passed</b></li>
+    <li><span>Clinician has approved the page</span><b>Passed</b></li>
+    <li><span>Tags wait for consent</span><b>Passed</b></li>
+    <li><span>Before and after images</span><b class="wait">Under review</b></li></ul><figcaption class="note">An example of the checklist used on each launch. It does not replace legal advice.</figcaption></figure></div></section>
+
+
+<section class="band" id="models">
+    <h2 class="top">Four ways to work together</h2>
+    <ul class="g4 model">
+    <li><h3>Retainer</h3><p>Advertising, search and tracking run month to month.</p><small><b>Suits</b>Clinics with steady capacity to fill</small></li>
+    <li><h3>Launch</h3><p>A fixed scope to open a clinic or a new service.</p><small><b>Suits</b>New sites and new services</small></li>
+    <li><h3>Advisory</h3><p>Senior direction for your own team or current agency.</p><small><b>Suits</b>Groups with people already in place</small></li>
+    <li><h3>Audit</h3><p>A review of advertising, website, tracking and claims.</p><small><b>Suits</b>A second opinion before you commit</small></li></ul></section>
+
+<section class="band"><div class="split start">
+    <h2>Before you get in touch</h2><div>
+    <details><summary>What does a healthcare marketing agency do?</summary><p>It helps clinics, hospitals and health brands reach patients through search, advertising, content and their website. It also keeps that work within advertising, platform and data protection rules.</p></details>
+    <details><summary>Who leads the work?</summary><p>Tom Goodwin. His career is on the <a href="/about/">About page</a>, with employers and dates.</p></details>
+    <details><summary>Which clinics do you work with?</summary><p>Private clinics in London and across the UK that have appointments to fill and can take online or telephone bookings.</p></details></div></div></section>
+
+<Close />
+</Base>

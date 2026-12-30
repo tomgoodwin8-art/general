@@ -1,0 +1,41 @@
+---
+import Base from "../../layouts/Base.astro";
+import Close from "../../components/Close.astro";
+import Cases from "../../components/Cases.astro";
+import { services, NAME, SITE } from "../../data/site";
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const path = `/services/${s.slug}/`;
+const schema = {
+  "@type": "Service", "@id": `${SITE}${path}#service`, name: s.heading, description: s.lead,
+  provider: { "@id": `${SITE}/#business` }, areaServed: "GB",
+};
+const steps = [
+  ["Capacity", "Find the empty appointments and what they are worth."],
+  ["Clearance", "Check claims, policies and tracking."],
+  ["Launch", "Start with the services that can take more patients."],
+  ["Report", "One page a month: bookings, cost and what changed."],
+];
+---
+<Base title={`${s.heading} | ${NAME}`} description={s.lead} path={path} schema={[schema]}>
+  <section class="band dark hero"><div>
+    <p class="crumb"><a href="/">Home</a> / <a href="/#services">Services</a> / {s.name}</p>
+    <h1>{s.heading}</h1>
+    <p class="lead">{s.lead}</p>
+    <div class="acts"><a class="btn" href="/contact/">Talk to Tom</a><a href="/case-studies/london-private-ultrasound/">See the clinic case study</a></div>
+  </div></section>
+  <section class="band"><h2 class="top">What we do</h2>
+    <ul class="runs">{s.work.map((r) => <li><h3>{r.name}</h3><p>{r.text}</p><ul class="tags">{r.tags.map((t) => <li>{t}</li>)}</ul></li>)}</ul>
+  </section>
+  <section class="band dark"><h2 class="top">How it runs</h2>
+    <ol class="g4 flow">{steps.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol>
+  </section>
+  <section class="band"><div class="split start"><h2>Common questions</h2>
+    <div>{s.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+  </div></section>
+  <section class="band darker"><h2 class="top">Results from Tom’s work</h2><Cases /></section>
+  <Close />
+</Base>

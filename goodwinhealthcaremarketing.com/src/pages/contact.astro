@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import Close from "../components/Close.astro";
+import Cases from "../components/Cases.astro";
+import { FORM_URL } from "../data/site";
+---
+<Base title="Contact | Goodwin Healthcare Marketing" description="Book a 20-minute call with Tom Goodwin about the clinic appointments you need to fill." path="/contact/">
+<section class="band dark hero"><div><p class="crumb"><a href="/">Home</a> / Contact</p><h1>Talk to Tom</h1><p class="lead">Book a 20-minute call. Please leave out any patient information.</p><div class="acts"><a class="btn" href="https://cal.eu/tom-goodwin-wpxjme">Book a call</a></div></div></section>
+
+<section class="band"><div class="split start">{FORM_URL ? (
+      <form action={FORM_URL} method="POST">
+        <input type="hidden" name="_subject" value="New website enquiry">
+        <input type="hidden" name="_next" value="https://goodwinhealthcaremarketing.com/thanks/"><input type="text" name="_honey" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label for="name">Name<input id="name" name="name" type="text" required autocomplete=name></label>
+        <label for="email">Work email<input id="email" name="email" type="email" required autocomplete=email></label>
+        <label for="company">Clinic or company<input id="company" name="company" type="text" required autocomplete=organization></label>
+        <label for="website">Website<input id="website" name="website" type="text" inputmode=url></label>
+        <label for="budget">Monthly marketing budget<select id="budget" name="budget"><option>Not spending yet</option><option>Under £5k a month</option><option>£5k to £15k a month</option><option>£15k to £40k a month</option><option>Over £40k a month</option></select></label>
+        <label for="message">Which appointments do you need to grow?<textarea id="message" name="message" rows="5" required></textarea></label>
+        <button class="btn">Send enquiry</button>
+        <p class="note" style="margin:0">Your details are used to reply to you. See the <a href="/privacy/">privacy policy</a>.</p></form>
+    ) : (
+      <div>
+        <h2>Have these ready</h2>
+        <ul class="pts">
+          <li><h3>The service</h3><p>Which appointments you most need to fill, and where.</p></li>
+          <li><h3>The capacity</h3><p>How many go empty in a normal week.</p></li>
+          <li><h3>The numbers</h3><p>Last quarter’s enquiries, bookings and advertising spend.</p></li>
+        </ul>
+      </div>
+    )}<div>
+    <h2>What happens next</h2>
+    <ol class="pts">
+    <li><h3>Tom prepares</h3><p>He looks at your website and the searches patients use to find clinics like yours.</p></li>
+    <li><h3>You talk</h3><p>Twenty minutes on your services, spare capacity and current spend.</p></li>
+    <li><h3>You decide</h3><p>You get a clear view of what he would do first, including if that is nothing.</p></li></ol></div></div></section>
+
+<section class="band"><div class="split start">
+    <h2>Before you write</h2><div>
+    <details><summary>What should I bring to the call?</summary><p>Your priority services, spare capacity, and last quarter’s enquiries and bookings. Totals only, with no patient details.</p></details>
+    <details><summary>I am a patient. Can you help?</summary><p>We work with healthcare providers and cannot give medical advice. Please contact your clinic, your GP or NHS 111.</p></details></div></div></section>
+</Base>

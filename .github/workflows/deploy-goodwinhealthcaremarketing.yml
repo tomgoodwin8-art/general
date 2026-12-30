@@ -1,0 +1,38 @@
+name: Deploy goodwinhealthcaremarketing.com
+
+on:
+  push:
+    branches: [goodwin-healthcare-marketing]
+    paths:
+      - "goodwinhealthcaremarketing.com/**"
+      - ".github/workflows/deploy-goodwinhealthcaremarketing.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: goodwinhealthcaremarketing
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: goodwinhealthcaremarketing.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+        env:
+          PUBLIC_CONTACT_EMAIL: ${{ vars.GHM_CONTACT_EMAIL }}
+          PUBLIC_FORM_URL: ${{ vars.GHM_FORM_URL }}
+      - name: Deploy to Cloudflare
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

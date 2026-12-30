@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://goodwinhealthcaremarketing.com/sitemap-index.xml

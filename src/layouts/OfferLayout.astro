@@ -16,6 +16,8 @@ interface Props {
   description: string;
   path: string;
   serviceName: string;
+  /** Starting price in GBP, shown in structured data. */
+  price?: number;
   breadcrumb: { label: string; href: string }[];
   faqs: { q: string; a: string }[];
   ctaHeading: string;
@@ -24,12 +26,13 @@ interface Props {
 }
 
 const {
-  title, seoTitle, eyebrow, lead, description, path, serviceName,
+  title, seoTitle, eyebrow, lead, description, path, serviceName, price,
   breadcrumb, faqs, ctaHeading, ctaBody, noindex = false,
 } = Astro.props;
 
 const serviceNode = {
-  "@type": "ProfessionalService",
+  "@type": "Service",
+  serviceType: serviceName,
   "@id": `${SITE_URL}${path}#service`,
   name: serviceName,
   url: pageUrl(path),
@@ -37,6 +40,14 @@ const serviceNode = {
   provider: { "@id": `${SITE_URL}/#person` },
   areaServed: "GB",
   brand: { "@id": `${SITE_URL}/#gameplan` },
+  ...(price && {
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "GBP",
+      price,
+      url: pageUrl(path),
+    },
+  }),
 };
 ---
 <BaseLayout

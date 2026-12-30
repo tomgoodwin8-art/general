@@ -50,6 +50,11 @@ export const profile = {
     "Paid media",
     "Google Ads",
     "Answer Engine Optimisation",
+    "Generative Engine Optimisation",
+    "ChatGPT Ads",
+    "Social commerce",
+    "TikTok Shop",
+    "Agentic commerce",
     "AI marketing operations",
     "Marketing measurement",
     "Media strategy",
@@ -121,31 +126,49 @@ export const timeline = [
   { year: "2024", role: "GAMEPLAN.", note: "Founded the consultancy, full-time.", logo: "/images/timeline/gameplan-bw.png" },
 ] as const;
 
-/** Navigation offers — the four public offers (§5). Hidden pages excluded. */
+/** Day rate in GBP. Fixed prices below are days of work at this rate. */
+export const DAY_RATE = 500;
+
+/** Navigation offers: the public services, in menu order. Hidden pages excluded. */
 export const navOffers = [
   {
-    title: "Fractional Performance Leadership",
-    slug: "/work-with-me/fractional-performance-leadership",
-    summary:
-      "Interim Head of Performance or Search Director cover for brands and agencies.",
-  },
-  {
-    title: "AI Marketing Operations",
+    title: "Replace Your Agency with AI",
     slug: "/work-with-me/ai-marketing-operations",
     summary:
-      "Find where AI and agents replace process in a marketing team, then build the systems.",
+      "Move reporting, briefs, research and QA from your agency to AI systems your team runs.",
+    price: "£5,000 for 10 days",
   },
   {
-    title: "AI Search & AEO",
+    title: "AI Search Visibility",
     slug: "/work-with-me/ai-search-aeo",
     summary:
-      "Get cited in ChatGPT, Perplexity, Gemini and AI Overviews. This site is the live demo.",
+      "GEO and AI SEO: get named and cited in ChatGPT, Gemini, Perplexity and AI Overviews.",
+    price: "Audit £2,000",
   },
   {
-    title: "Paid Media Strategy",
-    slug: "/work-with-me/paid-media-strategy",
+    title: "ChatGPT Ads",
+    slug: "/work-with-me/chatgpt-ads",
+    summary: "A planned, measured first test of OpenAI's ad platform.",
+    price: "£2,500 plus ad spend",
+  },
+  {
+    title: "TikTok Shop and Social Commerce",
+    slug: "/work-with-me/tiktok-shop-social-commerce",
     summary:
-      "Google, Meta and TikTok strategy built on MER-led measurement.",
+      "A margin model and 90-day launch plan for TikTok Shop, YouTube Shopping and Amazon.",
+    price: "£3,000 for 6 days",
+  },
+  {
+    title: "PPC and Google Ads",
+    slug: "/work-with-me/ppc-consultant-london",
+    summary: "Senior, hands-on management of Google Ads and Microsoft Ads.",
+    price: "From £1,500 a month",
+  },
+  {
+    title: "Fractional Head of Performance",
+    slug: "/work-with-me/fractional-performance-leadership",
+    summary: "Senior marketing leadership by the day for brands and agencies.",
+    price: "£500 a day",
   },
 ] as const;
 

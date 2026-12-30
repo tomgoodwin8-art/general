@@ -1,55 +1,77 @@
 ---
 import OfferLayout from "../../layouts/OfferLayout.astro";
-
+const path = "/work-with-me/ai-marketing-operations";
 const breadcrumb = [
   { label: "Home", href: "/" },
   { label: "Work with me", href: "/work-with-me" },
-  { label: "AI Marketing Operations", href: "/work-with-me/ai-marketing-operations" },
+  { label: "Replace Your Agency with AI", href: path },
 ];
-
 const faqs = [
-  { q: "How do I actually use AI in a marketing team?", a: "Start with process, not tools. Map where your team spends time on repeatable judgement (reporting, briefing, QA, research), then build agents and systems that do the first pass and leave humans the decisions. The win is operational, not a software purchase." },
-  { q: "What does an AI marketing operations engagement involve?", a: "A diagnosis of where AI and agents can replace process in your team or agency, followed by building the systems: agentic reporting, briefing and research workflows, and the guardrails around them. You end with working systems and a team that can run them." },
-  { q: "Is this about replacing tools or replacing process?", a: "Process. Most teams bolt AI tools onto a broken workflow and wonder why nothing changes. The value is in redesigning the operation so the work itself is faster, then choosing the smallest set of tools that supports it." },
-  { q: "What does it cost?", a: "Scoped per engagement, usually a diagnostic phase followed by a build phase. Pricing depends on the size of the operation and how much we build versus advise. Send a brief for a figure." },
-  { q: "How do you handle security and data?", a: "Systems are built around your data-handling rules, not against them. Sensitive data stays where your policy requires, agents run on approved models, and every workflow has a human checkpoint. I document the data flow so your security team can sign it off." },
+  { q: "Can AI replace a marketing agency?", a: "AI can take over much of an agency's repeatable work: reporting, briefing, research, first drafts and QA. It can't own the strategy, judge the work or answer for the result. You still need a senior person to do that, in your team or on a day rate." },
+  { q: "How much does it cost to replace an agency with AI?", a: "The full handover is £5,000 for ten days of work. A two-day diagnosis on its own is £1,000. Software costs are separate, and I list them before you commit." },
+  { q: "How long does it take?", a: "Plan for six to eight weeks. The ten days are spread out so each system runs next to the agency's version before you switch over." },
+  { q: "When should I keep my agency?", a: "Keep it if you need large creative production, media buying across many countries, or cover you can't staff. Keep it too if nobody in your team can own the work once it moves." },
+  { q: "Is our data safe?", a: "Systems follow your data rules and use models you approve. Each workflow has a human checkpoint, and I document where data goes so your security team can review it." },
+  { q: "Do you do this for agencies too?", a: "Yes. Agencies hire me to put the same systems into their own delivery, so senior people spend less time on production." },
 ];
 ---
 <OfferLayout
-  title="AI Marketing Operations"
-  seoTitle="AI Marketing Consultant, London"
-  eyebrow="Work with me"
-  lead="Find where AI and agents replace process in a marketing team or agency, then build the systems that do it. Operations, not theory."
-  description="AI marketing operations for teams and agencies: diagnose where agents replace process, then build the systems. From Tom Goodwin, Founder of GAMEPLAN."
-  path="/work-with-me/ai-marketing-operations"
+  title="Replace your agency with AI"
+  seoTitle="AI Marketing Consultant: Replace Your Agency"
+  eyebrow="AI marketing operations"
+  lead="I move the repeatable work your agency bills for onto AI systems your own team can run. Ten days of work, £5,000 fixed."
+  description="AI marketing consultant for UK brands. Move reporting, briefing, research and QA from your agency to AI systems your team runs. £5,000 fixed for ten days."
+  {path}
   serviceName="AI Marketing Operations"
+  price={5000}
   breadcrumb={breadcrumb}
   faqs={faqs}
-  ctaHeading="Want your operation to run on AI, not just talk about it?"
-  ctaBody="Send a brief describing your team and where the time goes. I'll show you what is buildable."
+  ctaHeading="Find out what AI can take over."
+  ctaBody="Book a 20-minute call. Tell me what your agency does each month and I'll tell you which parts could move first."
 >
-  <p><strong>I find where AI and agents can replace process in your marketing operation, then I build the systems that do it.</strong> Not a workshop. Working systems, handed to a team that can run them.</p>
+  <p><strong>Replacing your agency with AI means moving its repeatable work to systems you own, and keeping senior judgement with a person.</strong> I work out what can move, build it, train your team and help you leave the agency cleanly.</p>
 
-  <h2>Who this is for</h2>
-  <p>Marketing teams and agencies carrying too much repeatable work: reporting that eats a day a week, briefing that bottlenecks on one person, research and QA that scale only by hiring. If your headcount grows in lockstep with your output, your operation is the constraint, not your talent.</p>
+  <h2>Who it's for</h2>
+  <p>UK brands with 11 to 500 staff, a marketing lead in place and an agency retainer that has stopped earning its fee. It works best where someone in your team can own the systems afterwards.</p>
+
+  <h2>What moves and what stays</h2>
+  <table>
+    <thead><tr><th>Work</th><th>Who does it afterwards</th></tr></thead>
+    <tbody>
+      <tr><td>Weekly and monthly reporting</td><td>AI drafts it, your team checks it</td></tr>
+      <tr><td>Briefs and competitor research</td><td>AI drafts, your team decides</td></tr>
+      <tr><td>Ad copy variations</td><td>AI drafts, a person edits and approves</td></tr>
+      <tr><td>Link, tag and spend checks</td><td>AI runs them and flags problems</td></tr>
+      <tr><td>Strategy, budget and final sign-off</td><td>A senior person</td></tr>
+    </tbody>
+  </table>
 
   <h2>What you get</h2>
   <ul>
-    <li>A diagnosis of where agents and AI replace process, ranked by payback</li>
-    <li>Built systems: agentic reporting, briefing, research and QA workflows</li>
-    <li>The guardrails: human checkpoints, data handling, model choices</li>
-    <li>A team trained to run and extend the systems without me</li>
+    <li>An audit of what your agency does, ranked by how easily it can move</li>
+    <li>Working systems for the first three to five jobs</li>
+    <li>An exit checklist: notice period, account ownership, data and logins</li>
+    <li>Training and written instructions, so your team can run it without me</li>
   </ul>
 
-  <h2>Proof anchor</h2>
-  <p>GAMEPLAN. runs as an AI-first operation. Through Clean Code Sites we ship custom websites in 48 hours, using agentic build and reporting workflows. I am not selling you something I have not built for myself.</p>
+  <h2>What it costs</h2>
+  <table>
+    <thead><tr><th>Option</th><th>Time</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><td>Diagnosis only</td><td>2 days</td><td>£1,000</td></tr>
+      <tr><td>Diagnosis, build and handover</td><td>10 days</td><td>£5,000</td></tr>
+      <tr><td>Senior oversight afterwards</td><td>As needed</td><td>£500 a day</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Why me</h2>
+  <p>I've seen agencies from the inside: Search Director at Medialab, consultant at Croud, and Managing Director of Ascend Global through its sale to MOOT Group. I know what the retainer pays for. My own consultancy, GAMEPLAN., runs on the same kind of systems, and ships custom websites in 48 hours through Clean Code Sites.</p>
 
   <h2>How it works</h2>
   <ol>
-    <li><strong>Diagnose.</strong> Map the operation and find the process worth automating.</li>
-    <li><strong>Build.</strong> Construct the systems and the guardrails around them.</li>
-    <li><strong>Embed.</strong> Train the team, document the data flow, hand over.</li>
+    <li><strong>Diagnose.</strong> I review the agency's scope, output and fees.</li>
+    <li><strong>Build.</strong> I set up the first systems, with human checks in place.</li>
+    <li><strong>Run both.</strong> AI and agency versions run together until yours is good enough.</li>
+    <li><strong>Hand over.</strong> Your team takes control and you give notice when you're ready.</li>
   </ol>
-
-  <p class="text-grey-400 text-sm" style="color:#6b7280">A note on language: I build operations and systems. I avoid the noun this category usually hides behind, because the work is concrete and so is the vocabulary.</p>
 </OfferLayout>

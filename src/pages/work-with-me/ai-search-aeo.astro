@@ -1,71 +1,69 @@
 ---
 import OfferLayout from "../../layouts/OfferLayout.astro";
-
+const path = "/work-with-me/ai-search-aeo";
 const breadcrumb = [
   { label: "Home", href: "/" },
   { label: "Work with me", href: "/work-with-me" },
-  { label: "AI Search & AEO", href: "/work-with-me/ai-search-aeo" },
+  { label: "AI Search Visibility", href: path },
 ];
-
 const faqs = [
-  { q: "What is AEO?", a: "Answer Engine Optimisation is the practice of getting your business cited as the answer inside AI search: ChatGPT, Perplexity, Gemini and Google's AI Overviews. It combines entity strategy, structured data, llms.txt and answer-first content so the models can find, trust and quote you." },
-  { q: "How do I get cited by ChatGPT?", a: "Become a clear, consistent entity the model can resolve. That means a defined entity with schema and sameAs links, answer-first content that directly addresses real questions, and machine-readable signals like llms.txt. Citations follow clarity, not keyword density." },
-  { q: "How is AEO different from SEO?", a: "SEO optimises for a ranked list of links. AEO optimises for being the answer the model gives, often with no click at all. The disciplines overlap on structure and authority, but AEO weights entity clarity and answer-first formatting far more heavily." },
-  { q: "How long does AEO take?", a: "Faster than classic SEO in many cases, because answer engines re-crawl and re-reason frequently. Entity and schema fixes can show up in weeks; building durable citation share is a few months of consistent answer-first publishing." },
-  { q: "How is AEO measured?", a: "By citation tracking: which prompts surface you, in which engines, against which competitors. I monitor branded and category prompts across the main models and report citation share over time, alongside the entity signals that drive it." },
+  { q: "What is generative engine optimisation (GEO)?", a: "Generative engine optimisation is the work of getting a brand named and cited in AI answers, such as those from ChatGPT, Gemini, Perplexity and Google's AI Overviews. It's also called answer engine optimisation (AEO), AI SEO or LLM SEO." },
+  { q: "How much does an AI visibility audit cost?", a: "My AI visibility audit is £2,000 for four days of work. Ongoing work starts at £1,000 a month for two days." },
+  { q: "How is GEO different from SEO?", a: "SEO aims to rank a page in a list of links. GEO aims to get your brand into the answer. They share technical foundations, but GEO depends more on what other websites say about you." },
+  { q: "Can you guarantee that ChatGPT will recommend us?", a: "No, and nobody else can. Answers vary between users, days and models. I measure how often you appear across a fixed set of questions, then work on the sources behind the answers." },
+  { q: "How long does GEO take to work?", a: "Technical and factual fixes can show within weeks. Coverage on other websites takes months. I report against the same questions each month so you can see whether anything has moved." },
+  { q: "What is agentic commerce, and do we need to prepare?", a: "Agentic commerce is when an AI assistant finds, compares or buys a product for someone. Retailers can prepare now with accurate product data, clear delivery and returns information, and pages that AI tools can read. The audit covers all three." },
 ];
 ---
 <OfferLayout
-  title="AI Search & AEO"
-  seoTitle="AI SEO and AEO Consultant, London"
-  eyebrow="Work with me"
-  lead="Get cited in ChatGPT, Perplexity, Gemini and AI Overviews. Entity strategy, schema, llms.txt and answer-first architecture. This site is the live demo."
-  description="AEO and AI search audits and strategy: get cited by ChatGPT, Perplexity and Gemini through entity strategy, schema and llms.txt."
-  path="/work-with-me/ai-search-aeo"
-  serviceName="AI Search & AEO Consulting"
+  title="AI search visibility (GEO and AEO)"
+  seoTitle="AI SEO & GEO Consultant, London"
+  eyebrow="AI search"
+  lead="I help brands get named and cited in ChatGPT, Gemini, Perplexity and Google's AI Overviews. It starts with a £2,000 audit."
+  description="GEO and AI SEO consultant in London. AI visibility audits from £2,000 covering ChatGPT, Gemini, Perplexity and Google AI Overviews, with a ranked fix list."
+  {path}
+  serviceName="AI Search Visibility (GEO and AEO)"
+  price={2000}
   breadcrumb={breadcrumb}
   faqs={faqs}
-  ctaHeading="Want to be the answer, not the tenth link?"
-  ctaBody="Send a brief and I'll tell you how visible you currently are in AI search, and what it takes to fix it."
+  ctaHeading="See how AI describes your brand."
+  ctaBody="Send a brief with your website and three competitors. I'll tell you whether an audit is worth your money."
 >
-  <!-- Live-demo proof band, full width, leads the page (CRO task 10) -->
-  <div slot="proof" class="bg-ink text-paper">
-    <div class="container-tg py-14 md:py-20">
-      <p class="eyebrow !text-powder mb-3">Proof by demonstration</p>
-      <h2 class="text-paper max-w-3xl mb-5">This site is the live demo. You are reading the proof.</h2>
-      <p class="max-w-2xl text-lg" style="color:#cbd5e1">
-        tomgoodwin.london is built to be cited by AI search. Every technique I sell is running on the page you are on right now:
-      </p>
-      <ul class="mt-6 grid gap-3 sm:grid-cols-2 max-w-3xl text-sm" style="color:#e5e7eb">
-        <li class="flex gap-2.5"><span class="text-powder font-bold" aria-hidden="true">✓</span><span>A canonical entity definition and Person + Organization <a href="/llms.txt" class="underline text-powder">schema graph</a></span></li>
-        <li class="flex gap-2.5"><span class="text-powder font-bold" aria-hidden="true">✓</span><span>An <a href="/llms.txt" class="underline text-powder">llms.txt</a> that tells models exactly who I am</span></li>
-        <li class="flex gap-2.5"><span class="text-powder font-bold" aria-hidden="true">✓</span><span>Answer-first FAQ blocks with FAQPage markup on every page</span></li>
-        <li class="flex gap-2.5"><span class="text-powder font-bold" aria-hidden="true">✓</span><span>A robots policy that welcomes GPTBot, ClaudeBot and PerplexityBot</span></li>
-      </ul>
+  <p><strong>AI search visibility is how often AI tools name your brand when buyers ask for what you sell.</strong> I measure it, find out which sources shape the answers, and fix what's holding you back.</p>
 
-      <p class="text-sm mt-8 max-w-2xl" style="color:#9ca3af">
-        I'll walk your team through every decision on this page and why it works.
-      </p>
-    </div>
-  </div>
+  <h2>Who it's for</h2>
+  <p>UK ecommerce brands, private healthcare providers and service businesses whose customers compare options before they buy. You need a product worth recommending and someone who can approve website changes.</p>
 
-  <p><strong>I make service businesses citable in AI search.</strong> When your customer asks ChatGPT, Perplexity or Gemini for a recommendation, you want to be the name it returns. That is built, not bought: entity strategy, schema, llms.txt and answer-first content. Entity disambiguation is part of it too: the schema and llms.txt make clear I am the performance and AI operator, not the marketing commentator who shares my name.</p>
-
-  <h2>What you get</h2>
+  <h2>What the audit covers</h2>
   <ul>
-    <li>An entity strategy: who you are, defined so models can resolve you</li>
-    <li>Schema and structured data across your key pages</li>
-    <li>An llms.txt and answer-first content architecture</li>
-    <li>Citation tracking across ChatGPT, Perplexity, Gemini and AI Overviews</li>
+    <li><strong>Questions:</strong> what your buyers ask, and which brands AI tools name in reply</li>
+    <li><strong>Sources:</strong> the reviews, lists and articles those answers draw on</li>
+    <li><strong>Facts:</strong> what AI tools get wrong about you, and where the error comes from</li>
+    <li><strong>Website:</strong> whether AI crawlers can read your pages, prices and product data</li>
+    <li><strong>Agentic commerce:</strong> whether an AI shopping assistant could understand your products</li>
   </ul>
+  <p>You get a list of fixes ranked by effect and effort, plus a baseline to measure against.</p>
 
-  <h2>Proof anchor</h2>
-  <p>AEO and AI search audit work for regulated service businesses, including a London private healthcare provider and a specialist psychiatry practice. Entity builds, llms.txt and schema work that moved them from invisible to cited.</p>
+  <h2>Your own website is only part of it</h2>
+  <p>AI tools lean on other people's websites when someone asks for the best option. <a href="https://thehoth.com/blog/ai-cites-listicles/">One 2026 study of four brands</a> found that few answers to "best" questions cited the brand's own site. The plan therefore covers reviews, comparison lists and press as well as your pages.</p>
+
+  <h2>What it costs</h2>
+  <table>
+    <thead><tr><th>Option</th><th>Time</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><td>AI visibility audit</td><td>4 days</td><td>£2,000</td></tr>
+      <tr><td>Monthly programme</td><td>From 2 days a month</td><td>From £1,000 a month</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Why me</h2>
+  <p>I've worked in search since 2010 and led search as a director at Medialab. I've carried out AI search work for regulated service businesses, including a London private healthcare provider and a specialist psychiatry practice. I also use these methods on my own name, which I share with a better-known marketing author.</p>
 
   <h2>How it works</h2>
   <ol>
-    <li><strong>Audit.</strong> How visible are you now, in which engines, against whom.</li>
-    <li><strong>Architect.</strong> Entity, schema, llms.txt and content structure.</li>
-    <li><strong>Track.</strong> Measure citation share and iterate on what moves it.</li>
+    <li><strong>Measure.</strong> We agree the questions that matter and record where you stand.</li>
+    <li><strong>Fix.</strong> I correct the facts, pages and data that AI tools rely on.</li>
+    <li><strong>Earn.</strong> We get you into the reviews and lists that shape the answers.</li>
+    <li><strong>Repeat.</strong> I run the same questions each month and report the change.</li>
   </ol>
 </OfferLayout>

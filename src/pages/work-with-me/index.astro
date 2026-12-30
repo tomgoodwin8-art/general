@@ -3,32 +3,76 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import OfferCard from "../../components/OfferCard.astro";
+import FAQ from "../../components/FAQ.astro";
 import CTASection from "../../components/CTASection.astro";
-import { navOffers } from "../../data/profile";
+import { navOffers, pageUrl } from "../../data/profile";
+
+const faqs = [
+  { q: "How much does Tom Goodwin charge?", a: "Tom Goodwin's day rate is £500. Fixed-price projects run from £1,500 for a Google Ads audit to £5,000 for replacing an agency with AI. Managed PPC costs £1,500 a month or 8% of media spend, whichever is greater." },
+  { q: "Who does Tom Goodwin work with?", a: "Mostly UK consumer brands with 11 to 500 staff, private healthcare providers, and marketing agencies that need senior cover." },
+  { q: "Which service should I start with?", a: "Start with the problem. If your agency costs too much, look at replacing it with AI. If AI tools don't mention you, start with the visibility audit. If your ad spend isn't paying back, start with the Google Ads audit." },
+  { q: "Do you work with companies outside London?", a: "Yes. I'm based in London and work remotely with companies across the UK." },
+];
+const listNode = {
+  "@type": "ItemList",
+  "@id": `${pageUrl("/work-with-me")}#services`,
+  name: "Services from Tom Goodwin, Founder of GAMEPLAN.",
+  itemListElement: navOffers.map((o, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: o.title,
+    url: pageUrl(o.slug),
+  })),
+};
 ---
 <BaseLayout
   title="Work with me"
-  description="Four ways to work with Tom Goodwin, Founder of GAMEPLAN.: fractional leadership, AI marketing operations, AI search and AEO, and paid media strategy."
+  seoTitle="AI, Social Commerce & PPC Consultant, London"
+  description="AI marketing, AI search visibility, ChatGPT Ads, TikTok Shop, PPC and fractional leadership from Tom Goodwin in London. £500 a day, with fixed prices."
   path="/work-with-me"
+  schemaNodes={[listNode]}
 >
   <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Work with me", href: "/work-with-me" }]} />
   <PageHeader
     eyebrow="Work with me"
-    title="Four ways to put me to work."
-    lead="Senior performance and AI work, delivered directly. Pick the shape that fits, or send a brief and I'll tell you honestly which one does."
+    title="Six ways to put me to work."
+    lead="AI, social commerce and paid media for UK brands, done by the person you hire. £500 a day, with fixed prices for defined projects."
   />
   <section class="container-tg pb-16">
-    <div class="grid gap-6 md:grid-cols-2">
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {navOffers.map((o, i) => (
-        <OfferCard title={o.title} slug={o.slug} summary={o.summary} index={i} />
+        <OfferCard title={o.title} slug={o.slug} summary={o.summary} price={o.price} index={i} />
       ))}
     </div>
-    <p class="mt-8 text-grey-400 text-sm max-w-2xl" style="color:#6b7280">
-      Want someone to run your Google Ads? See <a href="/work-with-me/ppc-consultant-london" class="underline text-powder-deep">PPC and Google Ads consultancy</a>. Looking for pitch consulting or help selling an agency? I do that too, by referral and direct enquiry. <a href="/contact" class="underline text-powder-deep">Get in touch</a>.
-    </p>
   </section>
+  <section class="container-tg pb-8">
+    <div class="prose-tg">
+      <h2>Who I work best with</h2>
+      <ul>
+        <li><strong>Consumer brands with 11 to 500 staff.</strong> You sell online, often in beauty, health, home or fashion, and you've outgrown your agency.</li>
+        <li><strong>Private healthcare providers.</strong> You need patients to find you without breaking <a href="/work-with-me/paid-media-strategy/private-healthcare">advertising rules</a>.</li>
+        <li><strong>Marketing agencies.</strong> You need senior cover, or want AI in your own delivery.</li>
+      </ul>
+      <p>I'm the wrong choice if you want a large creative team, daily content production or the cheapest quote.</p>
+
+      <h2>Which one to start with</h2>
+      <table>
+        <thead><tr><th>Your problem</th><th>Start here</th></tr></thead>
+        <tbody>
+          <tr><td>The agency retainer isn't earning its fee</td><td><a href="/work-with-me/ai-marketing-operations">Replace your agency with AI</a></td></tr>
+          <tr><td>ChatGPT recommends your competitors</td><td><a href="/work-with-me/ai-search-aeo">AI visibility audit</a></td></tr>
+          <tr><td>You want to try AI advertising safely</td><td><a href="/work-with-me/chatgpt-ads">ChatGPT Ads test</a></td></tr>
+          <tr><td>You're unsure TikTok Shop would make money</td><td><a href="/work-with-me/tiktok-shop-social-commerce">Social commerce launch plan</a></td></tr>
+          <tr><td>Ad spend is up and profit isn't</td><td><a href="/work-with-me/paid-media-strategy/google-ads-audit">Google Ads audit</a></td></tr>
+          <tr><td>Nobody senior owns performance</td><td><a href="/work-with-me/fractional-performance-leadership">Fractional Head of Performance</a></td></tr>
+        </tbody>
+      </table>
+      <p>I also set <a href="/work-with-me/paid-media-strategy">paid media strategy</a> across Google, Meta and TikTok. For pitch consulting or help selling an agency, <a href="/contact">get in touch</a>.</p>
+    </div>
+  </section>
+  <FAQ items={faqs} />
   <CTASection
     heading="Not sure which fits?"
-    body="Send a brief with your situation and budget band. I'll point you to the right engagement, even if it isn't with me."
+    body="Send a brief with your situation and budget band. I'll point you to the right one, even if it isn't with me."
   />
 </BaseLayout>

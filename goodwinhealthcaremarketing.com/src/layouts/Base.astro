@@ -1,11 +1,13 @@
 ---
 import "@fontsource-variable/figtree";
 import "../styles/global.css";
+import { lastChanged } from "../dates.mjs";
 import { SITE, NAME, DESCRIPTION, EMAIL, CALL, INDEXABLE, services } from "../data/site";
 
 interface Props { title: string; description: string; path: string; schema?: object[]; noindex?: boolean }
 const { title, description, path, schema = [], noindex = false } = Astro.props;
 const url = SITE + path;
+const modified = lastChanged(path);
 const hide = noindex || !INDEXABLE;
 const person = "https://tomgoodwin.london/#person";
 const graph = {
@@ -23,7 +25,7 @@ const graph = {
       description: "Performance marketer in London and author of Don't Work Harder. Not the author of Digital Darwinism.",
       sameAs: ["https://www.linkedin.com/in/thomasgoodwin/"],
     },
-    { "@type": "WebPage", "@id": url, url, name: title, description, inLanguage: "en-GB", about: { "@id": `${SITE}/#business` } },
+    { "@type": "WebPage", "@id": url, url, name: title, description, inLanguage: "en-GB", ...(modified && { dateModified: modified }), about: { "@id": `${SITE}/#business` } },
     ...schema,
   ],
 };

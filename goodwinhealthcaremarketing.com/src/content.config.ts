@@ -6,6 +6,7 @@ const guides = defineCollection({
   schema: z.object({
     title: z.string(), seoTitle: z.string(), description: z.string(), lead: z.string(),
     published: z.date(), updated: z.date(), order: z.number(),
+    group: z.enum(["patients", "bookings", "planning"]),
   }),
 });
 export const collections = { guides };

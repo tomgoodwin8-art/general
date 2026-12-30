@@ -5,7 +5,8 @@ description: "What UK clinics pay for marketing: published prices for SEO, ads, 
 lead: "Published prices start at about £300 a month for one service. A package covering several runs up to £2,500. Advertising spend and VAT are usually extra."
 published: 2026-12-30
 updated: 2026-12-30
-order: 1
+group: planning
+order: 11
 ---
 
 ## Published prices, December 2026

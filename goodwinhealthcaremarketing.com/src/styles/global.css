@@ -224,3 +224,7 @@ details[open] summary::after{content:"\2212"}
 .article td:first-child{font-weight:600}
 @media(max-width:600px){.article table{font-size:14px}.article th,.article td{padding:9px 8px}}
 @media(max-width:380px){.head nav{gap:6px}.head nav a{font-size:14px}}
+.guide-group+.guide-group{margin-top:72px}
+.guide-group h2{margin-bottom:28px}
+.article blockquote{font-size:17px;font-weight:400;line-height:1.55;letter-spacing:0;padding:18px 22px;background:var(--pale);border-left:4px solid var(--deep);border-radius:0 12px 12px 0}
+.article blockquote p{font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit}

@@ -3,16 +3,23 @@ import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Close from "../../components/Close.astro";
 import { NAME } from "../../data/site";
+const groups = [
+  { id: "patients", name: "Get more patients" },
+  { id: "bookings", name: "Turn enquiries into appointments" },
+  { id: "planning", name: "Costs, agencies and rules" },
+];
 const guides = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title={`Guides for private clinics | ${NAME}`} description="Plain guides to clinic marketing in the UK: what it costs, how to choose an agency, and the advertising rules." path="/guides/">
+<Base title={`Guides for private clinics | ${NAME}`} description="Plain guides for UK clinic owners: getting more patients, Google Maps, reviews, ChatGPT, prices, no-shows, costs and the advertising rules." path="/guides/">
   <section class="band dark hero"><div>
     <p class="crumb"><a href="/">Home</a> / Guides</p>
     <h1>Guides for private clinics</h1>
-    <p class="lead">What marketing costs, how to choose an agency, and what the rules allow.</p>
+    <p class="lead">How to get found, get booked and stay within the rules.</p>
   </div></section>
-  <section class="band"><ul class="g3 svc">
-    {guides.map((g) => <li><a href={`/guides/${g.id}/`}><h3>{g.data.title}</h3><p>{g.data.description}</p><b>Read the guide</b></a></li>)}
-  </ul></section>
+  <section class="band">
+    {groups.map((x) => <div class="guide-group"><h2>{x.name}</h2><ul class="g3 svc">
+      {guides.filter((g) => g.data.group === x.id).map((g) => <li><a href={`/guides/${g.id}/`}><h3>{g.data.title}</h3><p>{g.data.description}</p><b>Read the guide</b></a></li>)}
+    </ul></div>)}
+  </section>
   <Close />
 </Base>

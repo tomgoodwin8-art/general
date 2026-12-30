@@ -5,7 +5,8 @@ description: "Seven checks, warning signs and questions to ask before a private 
 lead: "Pick the agency that can show booked appointments, knows the advertising rules and lets you keep your accounts. We are an agency, so apply these tests to us as well."
 published: 2026-12-30
 updated: 2026-12-30
-order: 2
+group: planning
+order: 12
 ---
 
 ## Do you need one yet?

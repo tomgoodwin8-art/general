@@ -5,7 +5,8 @@ description: "What private clinics can and cannot advertise in the UK: prescript
 lead: "Advertise the consultation, never the prescription medicine. Hold evidence before you publish a claim, and get consent before you track a visitor. This is general information, not legal advice."
 published: 2026-12-30
 updated: 2026-12-30
-order: 3
+group: planning
+order: 13
 ---
 
 ## The rules at a glance

@@ -1,3 +1,4 @@
+import { isLive } from "../data/posts";
 import type { APIContext } from "astro";
 import { getCollection } from "astro:content";
 import { SITE_URL, ENTITY, DISAMBIGUATION, profile, navOffers } from "../data/profile";
@@ -6,7 +7,7 @@ import { SITE_URL, ENTITY, DISAMBIGUATION, profile, navOffers } from "../data/pr
  *  Follows the llmstxt.org format: H1, blockquote summary, and Markdown link lists. */
 export async function GET(_context: APIContext) {
   const posts = (await getCollection("posts"))
-    .filter((p) => !p.data.draft)
+    .filter(isLive)
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
   const body = `# ${ENTITY}

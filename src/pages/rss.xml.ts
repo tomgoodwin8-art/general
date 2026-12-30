@@ -1,3 +1,4 @@
+import { isLive } from "../data/posts";
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
 import { SITE_URL, ENTITY } from "../data/profile";
@@ -5,7 +6,7 @@ import type { APIContext } from "astro";
 
 export async function GET(context: APIContext) {
   const posts = (await getCollection("posts"))
-    .filter((p) => !p.data.draft)
+    .filter(isLive)
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
   return rss({

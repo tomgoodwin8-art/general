@@ -3,6 +3,8 @@ name: Deploy to Cloudflare Pages
 on:
   push:
     branches: [claude/serene-faraday-d43p27]
+  schedule:
+    - cron: "17 6 * * *" # daily, so posts appear on their publish date
   workflow_dispatch:
 
 permissions:

@@ -1,4 +1,5 @@
 ---
+import { isLive } from "../../data/posts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import PageHeader from "../../components/PageHeader.astro";
@@ -6,7 +7,7 @@ import BlogCard from "../../components/BlogCard.astro";
 import { getCollection } from "astro:content";
 
 const posts = (await getCollection("posts"))
-  .filter((p) => !p.data.draft)
+  .filter(isLive)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 <BaseLayout

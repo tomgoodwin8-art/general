@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import { isLive } from "../../data/posts";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import FAQ from "../../components/FAQ.astro";
@@ -8,7 +9,7 @@ import BlogCard from "../../components/BlogCard.astro";
 import { SITE_URL, ENTITY, profile, pageUrl } from "../../data/profile";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("posts");
+  const posts = (await getCollection("posts")).filter(isLive);
   return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 
@@ -17,7 +18,10 @@ const { post } = Astro.props;
 // Service each post leads to (from its funnelsTo field).
 const SERVICES: Record<string, string> = {
   "/work-with-me/ai-marketing-operations": "Replace Your Agency with AI",
-  "/work-with-me/ai-search-aeo": "AI Search & AEO",
+  "/work-with-me/ai-search-aeo": "AI Search Visibility",
+  "/work-with-me/ppc-consultant-london": "Google Ads",
+  "/work-with-me/meta-ads": "Meta Ads",
+  "/work-with-me/tiktok-shop": "TikTok Shop",
   "/work-with-me/fractional-performance-leadership": "Fractional Head of Performance",
   "/work-with-me/paid-media-strategy": "Paid Media Strategy",
   "/work-with-me/paid-media-strategy/google-ads-audit": "Google Ads Audit",
@@ -28,7 +32,7 @@ const SERVICES: Record<string, string> = {
 const serviceHref = post.data.funnelsTo;
 const serviceName = serviceHref ? SERVICES[serviceHref] : undefined;
 
-const allPosts = await getCollection("posts", ({ data }) => !data.draft);
+const allPosts = await getCollection("posts", isLive);
 const related = post.data.related
   .map((id) => allPosts.find((p) => p.id === id))
   .filter((p): p is (typeof allPosts)[number] => Boolean(p));

@@ -1,0 +1,78 @@
+---
+import OfferLayout from "../../layouts/OfferLayout.astro";
+const path = "/work-with-me/ppc-consultant-london";
+const breadcrumb = [
+  { label: "Home", href: "/" },
+  { label: "Work with me", href: "/work-with-me" },
+  { label: "PPC Consultant, London", href: path },
+];
+const faqs = [
+  { q: "How much does a PPC consultant cost in London?", a: "My managed PPC work costs £1,500 a month or 8% of media spend, whichever is greater. A Google Ads audit is a fixed fee, agreed before we start." },
+  { q: "Should I hire a PPC consultant or an agency?", a: "Hire an agency when you need a large team across many channels or markets. Hire a consultant when you want the senior person who plans the account to be the one working on it." },
+  { q: "Do I keep ownership of my Google Ads account?", a: "Yes. The account, its data and its history stay yours. I work through manager access, which you can remove at any time." },
+  { q: "How quickly will I see results?", a: "Waste can come out in the first few weeks. Bidding changes need longer, because Google has to learn from new conversion data. Judge the account over at least a full quarter." },
+  { q: "Do you only work with London businesses?", a: "No. I'm based in London and work with companies across the UK. Calls and reporting are remote, and I can meet in person in London." },
+];
+---
+<OfferLayout
+  title="PPC and Google Ads consultant, London"
+  seoTitle="PPC & Google Ads Consultant, London"
+  eyebrow="Paid search"
+  lead="Your Google Ads account, run by the person you spoke to on the first call. 15 years in performance marketing, £20m+ in paid media managed."
+  description="London PPC and Google Ads consultant with 15 years' experience and £20m+ managed. Senior, hands-on account management from £1,500 a month."
+  {path}
+  serviceName="PPC and Google Ads Consultancy"
+  breadcrumb={breadcrumb}
+  faqs={faqs}
+  ctaHeading="Find out what your account is wasting."
+  ctaBody="Book a 20-minute call or send a brief with your monthly spend and the number you need to move. I'll tell you whether I can help."
+>
+  <p><strong>I plan, build and run Google Ads and Microsoft Ads accounts for companies that want senior attention without an agency's overhead.</strong> There's no account manager passing messages between you and the person doing the work.</p>
+
+  <h2>When to call me</h2>
+  <ul>
+    <li>Spend has gone up and profit hasn't followed</li>
+    <li>Your agency's senior people disappeared after the pitch</li>
+    <li>Google reports more sales than your finance team can find</li>
+    <li>Performance Max is spending and nobody can say on what</li>
+    <li>You're about to raise the budget and want a second opinion first</li>
+  </ul>
+
+  <h2>What I do</h2>
+  <h3>Measurement first</h3>
+  <p>I check that conversions are real, counted once and worth what the account says. Smart Bidding chases whatever you feed it, so bad data buys bad customers.</p>
+  <h3>Cut the waste</h3>
+  <p>I work through search terms, brand spend, locations and the changes Google applied automatically. Money that earns nothing gets moved or saved.</p>
+  <h3>Rebuild what needs it</h3>
+  <p>Campaigns get enough conversion data to bid well, with brand and non-brand kept apart. Targets come from your margin.</p>
+  <h3>Run it and report it</h3>
+  <p>You get a short, plain report: what you spent, what came back, what changed and what happens next. I judge the account on total revenue against total media spend, alongside Google's own figures.</p>
+
+  <h2>What it costs</h2>
+  <table>
+    <thead><tr><th>Option</th><th>Best for</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/work-with-me/paid-media-strategy/google-ads-audit">Google Ads audit</a></td><td>A second opinion, or a plan for your own team</td><td>Fixed fee, agreed upfront</td></tr>
+      <tr><td>Managed PPC</td><td>Handing over the account</td><td>£1,500 a month or 8% of media spend, whichever is greater</td></tr>
+      <tr><td><a href="/work-with-me/fractional-performance-leadership">Fractional leadership</a></td><td>Someone senior to direct your team or agency</td><td>Quoted by days per week</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Track record</h2>
+  <ul>
+    <li><strong>£20m+ in paid media managed</strong> as Search Director at Medialab</li>
+    <li><strong>60% year-on-year Google Ads growth</strong> there, with Google Premier Partner status earned in February 2024 (<a href="/case-studies/medialab-google-ads-growth">case study</a>)</li>
+    <li><strong>A 13-market Gucci pitch</strong> led and won at Assembly (<a href="/case-studies/gucci-13-market-pitch">case study</a>)</li>
+  </ul>
+  <blockquote>"Tom knows exactly how to make Google Ads and SEO deliver." Kevyn Robbins, Global Ecommerce Director, Giuseppe Zanotti</blockquote>
+
+  <h2>When I'm the wrong choice</h2>
+  <p>If you spend under a few thousand pounds a month, my fee will take too much of your budget. Start with <a href="/blog/03-audit-google-ads-60-minutes">my 60-minute audit guide</a> and fix the worst of it yourself. If you need a dozen specialists across ten countries, hire an agency.</p>
+
+  <h2>How it starts</h2>
+  <ol>
+    <li><strong>Call.</strong> Twenty minutes on your spend, your target and what isn't working.</li>
+    <li><strong>Review.</strong> You give me read-only access and I look at the account.</li>
+    <li><strong>Plan.</strong> You get a written plan and a price before you commit.</li>
+  </ol>
+</OfferLayout>

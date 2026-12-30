@@ -42,12 +42,17 @@ const dateStr = post.data.pubDate.toLocaleDateString("en-GB", {
   day: "numeric", month: "long", year: "numeric",
 });
 
+const updatedStr = post.data.updated?.toLocaleDateString("en-GB", {
+  day: "numeric", month: "long", year: "numeric",
+});
+
 const articleNode = {
   "@type": "Article",
   "@id": `${SITE_URL}${path}#article`,
   headline: post.data.title,
   description: post.data.description,
   datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updated ?? post.data.pubDate).toISOString(),
   author: { "@id": `${SITE_URL}/#person` },
   publisher: { "@id": `${SITE_URL}/#gameplan` },
   mainEntityOfPage: pageUrl(path),
@@ -73,7 +78,7 @@ const articleNode = {
     <header class="max-w-3xl mb-10">
       <time datetime={post.data.pubDate.toISOString()} class="eyebrow">{dateStr}</time>
       <h1 class="mt-3 text-balance">{post.data.title}</h1>
-      <p class="mt-4 text-grey-400 text-sm" style="color:#6b7280">By {ENTITY}</p>
+      <p class="mt-4 text-grey-400 text-sm" style="color:#6b7280">By {ENTITY}{updatedStr && <> · Updated <time datetime={post.data.updated!.toISOString()}>{updatedStr}</time></>}</p>
     </header>
     <div class="prose-tg">
       <Content />

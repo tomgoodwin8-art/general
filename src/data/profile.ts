@@ -59,16 +59,16 @@ export const profile = {
     "Marketing measurement",
     "Media strategy",
   ],
-  /** sameAs (§1.2) — entity graph. Update URLs as confirmed. */
+  /** sameAs (§1.2): pages about Tom himself. Company pages belong in companySameAs. */
   sameAs: [
     "https://www.linkedin.com/in/thomasgoodwin/",
     "https://www.youtube.com/@TomGoodwinLondon",
-    "https://find-and-update.company-information.service.gov.uk/company/hii-internet-group",
-    "https://hellogameplan.com",
-    "https://cleancodesites.com",
-    "https://www.google.com/partners/agency",
-    "https://www.wikidata.org/entity/Q140278196",
     "https://www.crunchbase.com/person/tom-goodwin-51ac",
+  ],
+  companyUrl: "https://hellogameplan.com",
+  /** sameAs for GAMEPLAN. (Hii Internet Group Ltd, company 14577835). */
+  companySameAs: [
+    "https://find-and-update.company-information.service.gov.uk/company/14577835",
   ],
   /** subjectOf — third-party pages about Tom (corroborating mentions). */
   subjectOf: [

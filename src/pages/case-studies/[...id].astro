@@ -19,6 +19,8 @@ const articleNode = {
   "@id": `${SITE_URL}${path}#article`,
   headline: item.data.title,
   description: item.data.description,
+  datePublished: item.data.published.toISOString(),
+  dateModified: (item.data.updated ?? item.data.published).toISOString(),
   author: { "@id": `${SITE_URL}/#person` },
   publisher: { "@id": `${SITE_URL}/#gameplan` },
   mainEntityOfPage: pageUrl(path),
@@ -42,6 +44,7 @@ const articleNode = {
       <div class="flex items-center gap-3">
         <span class="eyebrow">{item.data.client}</span>
         {item.data.sector && <span class="text-grey-400 text-sm" style="color:#9ca3af">· {item.data.sector}</span>}
+        {item.data.period && <span class="text-grey-400 text-sm" style="color:#6b7280">· {item.data.period}</span>}
       </div>
       <h1 class="mt-3 text-balance">{item.data.title}</h1>
       <p class="display text-5xl font-bold text-powder-deep mt-6 leading-none">{item.data.result}</p>

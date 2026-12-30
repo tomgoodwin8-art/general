@@ -1,24 +1,25 @@
 ---
 title: "AEO for service businesses: how to get cited by ChatGPT and Perplexity"
-description: "To get cited by ChatGPT and Perplexity, structure content answer-first, publish entity schema and an llms.txt, and become the clearest source for specific questions. This site is a live demo of it."
-metaDescription: "How service businesses get cited by ChatGPT and Perplexity: answer-first content, entity schema and llms.txt. This site is a working example of each."
+description: "To get cited by ChatGPT and Perplexity, answer buyers' questions plainly on your own site, then get named on the reviews, lists and press pages those tools draw on."
+metaDescription: "How service businesses get cited by ChatGPT and Perplexity: clear answers on your own site, a consistent identity, and coverage on other people's."
 targetQuery: "aeo for service businesses"
 funnelsTo: "/work-with-me/ai-search-aeo"
 pubDate: 2026-05-19
+updated: 2026-12-30
 related: ["10-48-hour-website", "05-ai-agents-marketing-agencies"]
 draft: false
 faqs:
   - q: "What is AEO and how is it different from SEO?"
-    a: "AEO, answer engine optimisation, is making your content the source an AI assistant cites when it answers a question. SEO optimises to rank a page in a list of links; AEO optimises to be quoted directly inside the answer. They overlap, but AEO rewards clarity and structure over volume."
+    a: "AEO, answer engine optimisation, is making your content the source an AI assistant cites when it answers a question. SEO optimises to rank a page in a list of links; AEO optimises to be quoted or named inside the answer. They share the same foundations, but AEO depends more on what other websites say about you."
   - q: "How do you get cited by ChatGPT and Perplexity?"
-    a: "Answer specific questions directly and early, mark up your content with entity and FAQ schema, publish an llms.txt, and build topical authority around a clear identity. Assistants cite the source that states the answer most clearly and is easiest to parse."
+    a: "Answer specific questions plainly on your own site, keep your facts consistent everywhere, and earn mentions on the reviews, lists and press pages that assistants cite. Your own pages alone are rarely enough when somebody asks who is best."
   - q: "Does AEO work for service businesses?"
     a: "Yes, and it suits them well. Service buyers ask assistants comparison and how-much questions, exactly the queries a clear service business can answer authoritatively. Being the cited source on those questions puts you in the buyer's consideration set before they reach a search results page."
 ---
 
-To get cited by ChatGPT and Perplexity, you make your site the clearest, most structured source for the specific questions your buyers ask. That means answering each question directly in the first sentence, marking up your content with entity and FAQ schema so machines can parse it, publishing an llms.txt to tell assistants what you are and what to cite, and building genuine topical authority around a defined identity. Answer engines do not cite the longest page or the one with the most backlinks. They cite the source that states the answer most plainly and is easiest to lift. This is answer engine optimisation, AEO, and for service businesses it is now where consideration starts.
+To get cited by ChatGPT and Perplexity, do two jobs. Answer your buyers' questions plainly on your own site, so there is something worth quoting. Then get named on the reviews, comparison lists and press pages that assistants draw on. The second job is harder and matters more when somebody asks who is best. This is answer engine optimisation, AEO, also called GEO.
 
-This site, tomgoodwin.london, is built as a live demo of exactly these techniques. It carries an llms.txt, entity schema describing who I am and what I do, and every post, including this one, is structured answer-first with FAQ markup. If you want to see what I am describing, you are reading it. Here is how it works.
+This post was updated in December 2026. Newer evidence puts more weight on other people's websites, and less on schema and llms.txt, than the first version did. This site is my own test case: I share a name with a better-known marketing author, which makes being named correctly a live problem.
 
 ## What is AEO and why does it matter for service businesses?
 
@@ -34,12 +35,12 @@ They overlap but reward different things.
 | --- | --- | --- |
 | Goal | Rank a page in a list | Be quoted inside the answer |
 | Unit of value | The click | The citation |
-| Rewards | Authority, volume, links | Clarity, structure, specificity |
+| Rewards | Authority, relevance, links | Clear answers, plus mentions elsewhere |
 | Content shape | Comprehensive pages | Answer-first, question-led |
-| Machine signals | Crawlability, links | Schema, llms.txt, entity clarity |
-| Winner | Highest-ranking result | Clearest, most parseable source |
+| Where you work | Mostly your own site | Your site and other people's |
+| Winner | Highest-ranking result | The name the sources agree on |
 
-You do not abandon SEO. A page still has to be findable and credible. But AEO adds requirements: the answer has to come first, the structure has to be machine-readable, and your identity as an entity has to be unambiguous so the assistant knows who is answering.
+You do not abandon SEO. A page still has to be findable and credible. Google says as much: its [guide to AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) treats AEO and GEO as part of SEO. The extra work is making your identity unambiguous and earning mentions on sites you don't own.
 
 ## How do you structure content to get cited?
 
@@ -48,25 +49,29 @@ Answer-first, question-led, specific. Four rules I follow on every page here:
 - Lead with the answer. The first sentence under each heading states the conclusion plainly, so an assistant can lift it without reading further. Burying the answer in paragraph four loses the citation to a clearer competitor.
 - Use question-phrased headings. People ask assistants questions, so headings that mirror those questions, "how much does it cost", "what is the difference", match the query directly.
 - Be specific and numeric. "Typically £3,000 to £12,000 a month" is citable. "It depends on your needs" is not. Specificity is what makes a source quotable.
-- Add a comparison table where natural. Assistants love structured comparisons because they parse cleanly and answer "X vs Y" queries directly.
+- Add a comparison table where natural. A table answers an "X vs Y" question faster than prose, for people and machines.
 
-This post follows all four. So does every other post on the site. The structure is the strategy.
+This post follows all four. Structure makes a good answer easy to use. It can't rescue a thin one.
 
 ## What technical signals help assistants cite you?
 
-Three, all of which this site implements:
+Start with access, because a page that can't be crawled can't be cited. Then treat the rest as housekeeping.
 
-1. Entity schema. Structured data that tells machines who you are, what you do and how you relate to other entities. It removes ambiguity, so the assistant is confident about the source it is citing.
-2. FAQ schema. The questions and answers at the foot of each page are marked up so assistants can ingest them directly. These are written for machine ingestion: one clear answer, one to three sentences, no preamble.
-3. llms.txt. A file at the root of the site that tells AI assistants what the site is about and what is worth citing, the way robots.txt speaks to crawlers. It is an emerging convention, and publishing one signals that you understand how these systems read the web.
-
-None of this is exotic. It is a few hours of structured implementation that most service businesses simply have not done yet, which is exactly why the window is open.
+1. **Crawler access.** Check that robots.txt and your firewall let in the search and AI bots you want.
+2. **Entity schema.** Structured data states who you are and which profiles are yours. Google says it [isn't required](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) for its AI features. I use it to keep my facts consistent and to separate me from my namesake.
+3. **llms.txt.** This is a plain-text summary of your site for AI tools. Google Search doesn't use it, and says it neither helps nor harms. It takes minutes to publish, so it's cheap to have and not worth paying much for.
 
 ## How do you build the authority assistants trust?
 
-Clarity of identity plus depth on a defined topic. Assistants cite sources they can place: a named person or organisation with a consistent identity, answering questions inside a coherent area of expertise. Scattered, anonymous content does not get cited because the machine cannot judge whether to trust it. A focused site, where one clear entity answers a tight set of related questions thoroughly, becomes the obvious source.
+Get other people to say it. A [2025 academic study](https://arxiv.org/html/2509.08919v1) found that AI search leans heavily towards third-party coverage over brands' own pages. In [2026 tests by Shero](https://www.searchenginejournal.com/ai-tools-recommend-brands-but-cite-other-sites-data-shows/587160/), a Shopify agency, only 31% of brand recommendations came with a link to the brand's own page.
 
-In my case that identity is concrete: 15 years in performance marketing, £20m+ of paid media managed, Google Premier Partner status, founder of GAMEPLAN. The proof points are specific and verifiable, which is what makes the entity trustworthy to both humans and machines. Vague authority claims do not survive citation; specific ones do.
+The evidence isn't one-sided. Yext, which sells listings software, counted [86% of citations as sources brands control or influence](https://www.emarketer.com/content/ai-favors-brand-owned-sources--underscoring-urgency-geo), but that total includes directory listings and reviews. Both readings lead to the same plan: get your facts right on your own site, then on every site that describes you.
+
+For a service business that means trade directories, client reviews, comparison lists and press. Earn them honestly. Google's guide warns against chasing inauthentic mentions.
+
+On your own site, aim for clarity of identity plus depth on a defined topic. Assistants cite sources they can place: a named person or organisation with a consistent identity, answering questions inside a coherent area of expertise. Scattered, anonymous content does not get cited because the machine cannot judge whether to trust it. A focused site, where one clear entity answers a tight set of related questions thoroughly, becomes the obvious source.
+
+In my case that identity is concrete: in performance marketing since 2010, £20m+ of paid media managed, Google Premier Partner status, founder of GAMEPLAN. The proof points are specific and verifiable, which is what makes the entity trustworthy to both humans and machines. Vague authority claims do not survive citation; specific ones do.
 
 ## How do you measure whether AEO is working?
 
@@ -74,6 +79,6 @@ Differently from SEO, because the click is not always the signal. Watch for thre
 
 ## Is AEO worth it for a small service business?
 
-Yes, more so than for a large one, because the field is still thin. Most competitors have not structured for citation, so the bar to become the cited source on your specific questions is low. A focused service business that answers its buyers' real questions clearly, marks them up properly, and publishes an llms.txt can own the answer layer in its niche before larger, slower competitors notice the layer exists. That is the same asymmetry I exploit in paid media: get the fundamentals right while everyone else optimises the wrong thing.
+Yes, if you keep it narrow. Pick the ten questions that lead to a sale. Answer each one properly, then find out which sites the assistants cite for them and work on getting listed there. A small business can do that in a niche or a single city. Broad questions against national brands are far harder.
 
-If you want your business cited when buyers ask AI assistants the questions that lead to a sale, I build AEO into sites the way I have built it into this one. You can inspect the demo, then have it done for you. Start here: [/work-with-me/ai-search-aeo](/work-with-me/ai-search-aeo).
+If you want your business cited when buyers ask AI assistants the questions that lead to a sale, I start with an audit of what they say now and which sources they use. Start here: [/work-with-me/ai-search-aeo](/work-with-me/ai-search-aeo).

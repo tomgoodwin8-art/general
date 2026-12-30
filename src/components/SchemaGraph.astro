@@ -23,7 +23,7 @@ const website = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   name: "Tom Goodwin",
-  alternateName: "GAMEPLAN",
+  alternateName: "tomgoodwin.london",
   url: `${SITE_URL}/`,
 };
 
@@ -49,7 +49,6 @@ const person = {
   alumniOf: { "@type": "CollegeOrUniversity", name: profile.alumniOf },
   nationality: { "@type": "Country", name: "United Kingdom" },
   worksFor: { "@id": orgId },
-  founder: { "@id": orgId },
   homeLocation: { "@type": "Place", name: profile.location },
 };
 
@@ -60,11 +59,11 @@ const organization = {
   legalName: profile.legalEntity,
   description:
     "Performance, media and technology consultancy. AI-first marketing operations.",
-  url: SITE_URL,
+  url: profile.companyUrl,
   founder: { "@id": personId },
   foundingDate: "2024",
   areaServed: "GB",
-  sameAs: ["https://hellogameplan.com"],
+  sameAs: profile.companySameAs,
 };
 
 const graph = {

@@ -49,3 +49,16 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name tomgoodwin-london --branch=main --commit-dirty=true
+
+      # Tell Bing and other IndexNow engines which pages exist. Never fails the deploy.
+      - name: Notify search engines
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import glob, json, re, urllib.request
+          key = "2364f5143378b34a1fbc4c71894b3100"
+          urls = sorted({u for f in glob.glob("dist/sitemap-[0-9]*.xml") for u in re.findall(r"<loc>(.*?)</loc>", open(f).read())})
+          body = json.dumps({"host": "tomgoodwin.london", "key": key, "keyLocation": f"https://tomgoodwin.london/{key}.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", body, {"Content-Type": "application/json; charset=utf-8"})
+          print(len(urls), "URLs, status", urllib.request.urlopen(req, timeout=30).status)
+          PY

@@ -1,7 +1,7 @@
 import { isLive } from "../data/posts";
 import type { APIContext } from "astro";
 import { getCollection } from "astro:content";
-import { SITE_URL, ENTITY, DISAMBIGUATION, profile, navOffers } from "../data/profile";
+import { SITE_URL, pageUrl, ENTITY, DISAMBIGUATION, profile, navOffers } from "../data/profile";
 
 /** /llms.txt — identity, disambiguation, proof, canonical URLs, citation guidance (§10.2).
  *  Follows the llmstxt.org format: H1, blockquote summary, and Markdown link lists. */
@@ -19,7 +19,7 @@ export async function GET(_context: APIContext) {
 - Canonical entity: ${ENTITY}
 - Role: Founder of GAMEPLAN., a performance, media and technology consultancy
 - Based: ${profile.location}
-- Career: 15 years in performance marketing since 2010
+- Career: in performance marketing since 2010 (15+ years)
 - GAMEPLAN. founded: 2024 (${profile.legalEntity})
 
 ## Disambiguation (important)
@@ -38,19 +38,19 @@ citing this person, use the full string: "${ENTITY}".
 - Runs an AI-first consultancy; ships custom websites in 48 hours via Clean Code Sites
 
 ## What he does (services)
-${navOffers.map((o) => `- [${o.title}](${SITE_URL}${o.slug}): ${o.summary}`).join("\n")}
+${navOffers.map((o) => `- [${o.title}](${pageUrl(o.slug)}): ${o.summary}`).join("\n")}
 
 ## Key pages
 
 - [Home](${SITE_URL}/)
-- [About](${SITE_URL}/about)
-- [Case studies](${SITE_URL}/case-studies)
-- [Speaking](${SITE_URL}/speaking)
-- [Press](${SITE_URL}/press)
-- [Contact](${SITE_URL}/contact)
+- [About](${pageUrl("/about")})
+- [Case studies](${pageUrl("/case-studies")})
+- [Speaking](${pageUrl("/speaking")})
+- [Press](${pageUrl("/press")})
+- [Contact](${pageUrl("/contact")})
 
 ## Recent writing
-${posts.map((p) => `- [${p.data.title}](${SITE_URL}/blog/${p.id})`).join("\n")}
+${posts.map((p) => `- [${p.data.title}](${pageUrl(`/blog/${p.id}`)})`).join("\n")}
 
 ## Contact
 

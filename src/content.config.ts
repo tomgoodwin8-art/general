@@ -12,6 +12,8 @@ const posts = defineCollection({
     targetQuery: z.string().optional(),
     funnelsTo: z.string().optional(),
     pubDate: z.coerce.date(),
+    /** Set when the substance of a post changes. Shown on the page and in schema. */
+    updated: z.coerce.date().optional(),
     /** Post ids to show as further reading. */
     related: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
@@ -31,6 +33,10 @@ const caseStudies = defineCollection({
     metaDescription: z.string().optional(),
     result: z.string(),
     sector: z.string().optional(),
+    /** When the work happened, e.g. "2013 to 2016". Leave out if unsure. */
+    period: z.string().optional(),
+    published: z.coerce.date(),
+    updated: z.coerce.date().optional(),
     // CRO task 6: optional client quote + attribution, rendered when present.
     quote: z.string().optional(),
     quoteAuthor: z.string().optional(),

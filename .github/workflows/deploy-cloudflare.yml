@@ -5,6 +5,8 @@ on:
     branches: [claude/serene-faraday-d43p27]
   schedule:
     - cron: "17 6 * * *" # daily, so posts appear on their publish date
+    - cron: "43 7 * * *" # backup, GitHub can skip or delay a scheduled run
+    - cron: "23 9 * * *" # second backup
   workflow_dispatch:
 
 permissions:
